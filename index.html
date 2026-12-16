@@ -260,6 +260,13 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
 .subnav a.chip{text-decoration:none;display:inline-flex;align-items:center}
 #schoolOut{margin-top:12px}
 #schoolOut li{margin:6px 0}
+.routes{margin-top:6px}
+.routes .rgroup{border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;margin:12px 0}
+.routes .rg-title{font-size:18px;font-weight:900;margin:0 0 2px}
+.routes .rg-sub{color:var(--muted);margin:0 0 6px;font-size:14.5px}
+.routes .rlist{margin:6px 0 4px;padding-left:20px}
+.routes .rlist li{margin:8px 0}
+.routes .rlist .tag{margin-left:6px;vertical-align:1px;white-space:nowrap}
 .mobile-bar{display:none}
 @media(max-width:1023px){
   .mobile-bar{display:flex;position:fixed;top:auto;left:0;right:0;bottom:0;z-index:44;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(0,0,0,.06);padding:6px 8px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -282,7 +289,7 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
   <nav>
     <p class="sb-group">先看懂升学路</p>
     <a href="#start"><span class="no">1</span>我啥都不知道</a>
-    <a href="#paths"><span class="no">2</span>每条路讲透</a>
+    <a href="#paths"><span class="no">2</span>32 条升学路</a>
     <a href="#examples"><span class="no">3</span>志愿举例</a>
     <a href="#lists"><span class="no">4</span>高校名单</a>
     <p class="sb-group">查本省政策</p>
@@ -331,7 +338,7 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
 
   <section id="start">
     <h2>1. 先看这里：我什么都不知道，从哪开始？</h2>
-    <p class="sec-concl"><b>一句话结论：</b>先分清普高还是中职，再记报名时间——大多数麻烦都出在这两件事上。</p>
+    <p class="sec-concl">先分清普高还是中职，再记报名时间——大多数麻烦都出在这两件事上。</p>
     <p class="lead">先记住三句话。第一，绝大多数孩子走的是每年6月的普通高考，也就是大家常说的夏季高考。第二，高考不是只有本科：考不上本科，还有专科（也叫高职）可以读，以后还能专升本。第三，很多特殊计划不是有钱、有关系才能报，而是要提前知道报名时间；错过时间，成绩再好也报不了。</p>
     <div class="beginner">
       <h3>先分清你现在是哪一种学生</h3>
@@ -356,9 +363,9 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
 
     <div class="numcards">
       <div class="numcard"><b>29 省</b><span>2026 年已实行新高考（新疆、西藏 2027 年首考）</span></div>
-      <div class="numcard"><b>32 条</b><span>升学途径一条条讲透，从普通高考到成人学历</span></div>
+      <div class="numcard"><b>32 条</b><span>升学途径一条一条看，从普通高考到成人学历</span></div>
       <div class="numcard"><b>78 个</b><span>名词词典词条，不懂的词随时点开预览</span></div>
-      <div class="numcard"><b>31 省</b><span>逐省查选科、志愿、春考叫法和特色通道</span></div>
+      <div class="numcard"><b>31 省</b><span>逐省查全部升学路：本省特色计划加上全国通道</span></div>
     </div>
     <h3 class="block-title">家长最容易踩的 8 个坑（先看这一遍，能避开大半麻烦）</h3>
     <div class="pit-grid">
@@ -381,9 +388,9 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
   </section>
 
   <section id="paths">
-    <h2>2. 每条升学路，一条条讲透</h2>
-    <p class="sec-concl"><b>一句话结论：</b>32 条路不用全看，按孩子情况筛出相关的几条细读。</p>
-    <p class="lead">点开每一条，都按同一个顺序讲：①这是什么 ②谁能报 ③如何招生（报名、考试、录取、志愿）④考生需要准备啥 ⑤适合谁、不适合谁 ⑥常见坑。条目上方还标了要不要提前准备、大概要花多少钱。时间写的是通常月份，每年以本省教育考试院和学校当年公告为准。也可以先按孩子的情况筛选，只看相关条目；每条开头有一句话结论和时间轴，先看这两样再决定要不要细读。</p>
+    <h2>2. 32 条升学路，一条一条看</h2>
+    <p class="sec-concl">32 条路不用全看，按孩子情况筛出相关的几条细读。</p>
+    <p class="lead">点开每一条，都按同一个顺序讲：①这是什么 ②谁能报 ③如何招生（报名、考试、录取、志愿）④考生需要准备啥 ⑤适合谁、不适合谁 ⑥常见坑。条目上方还标了要不要提前准备、大概要花多少钱。时间写的是通常月份，每年以本省教育考试院和学校当年公告为准。也可以先按孩子的情况筛选，只看相关条目；每条开头先说最要紧的一句，再按时间顺序排好步骤，先看这两样再决定要不要细读。</p>
 
     <div class="flow">
       <div class="fstep"><b>第一步：分学生类型</b>普高看夏季高考主路，中职看职教高考，别混。</div>
@@ -409,7 +416,7 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
 
     <section id="examples">
     <h2>3. 志愿填报到底怎么录？用假考生小明举例</h2>
-    <p class="sec-concl"><b>一句话结论：</b>志愿按顺序查、查到空位就投，顺序就是喜好，保底必须填足。</p>
+    <p class="sec-concl">志愿按顺序查、查到空位就投，顺序就是喜好，保底必须填足。</p>
     <p class="lead">下面所有分数、位次、学校名额都是为了讲清规则编的例子，不是真实分数线。真实填报看本省考试院公布的招生计划和往年录取位次。先看下面五步投档流程，再看小明、小红、小刚三个例子。</p>
     <div class="flow">
       <div class="fstep"><b>按分数排队</b>全省考生按分数（位次）从高到低，依次处理。</div>
@@ -467,7 +474,7 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
 
   <section id="lists">
     <h2>4. 各类招生高校名单（2026 年）</h2>
-    <p class="sec-concl"><b>一句话结论：</b>名单认准年份，名单里有学校不等于今年在你省招生。</p>
+    <p class="sec-concl">名单认准年份，名单里有学校不等于今年在你省招生。</p>
     <p class="lead">名单每年可能增减，下面注明年份和来源。正式报考以当年省教育考试院公告和学校招生简章为准；名单里有学校，也不代表它今年在你省投放计划。</p>
 
     <div class="toolbar">
@@ -525,8 +532,8 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
 
   <section id="provinces">
     <h2>5. 31 省逐个查</h2>
-    <p class="sec-concl"><b>一句话结论：</b>先看选科模式和志愿填法，再看本省春考叫法和特色通道。</p>
-    <p class="lead">搜省名，或按选科模式、地区筛选。点任意省份，看它的选科、赋分、志愿填法、春考/职教叫法、单招与特色通道。志愿个数为2026年普通类本科批口径，每年以本省教育招生考试院当年文件为准。点开任意省份，详情里有一句话定位、考试与志愿、春考职教、特色通道、本省提醒和考试院官网入口。</p>
+    <p class="sec-concl">选一个省，就能看清这个省考生全部能走的路：本省自己的，加上全国各省都能报的。</p>
+    <p class="lead">搜省名，或按选科模式、地区筛选。点开任意省份，先讲这个省怎么考、怎么填志愿，再把这个省考生能上大学的路全部列出来：本省的春考/职教叫法和特色计划，加上强基计划、三大专项、保送、艺考、体育单招、高水平运动队、招飞、军校警校提前批、公费师范、免费医学定向、民族班预科、港澳高校、中外合作等全国通道，并标明哪些要提前报名、哪些看户籍、学籍和实施区域。志愿个数为2026年普通类本科批口径，每年以本省教育招生考试院当年文件为准。</p>
     <div class="numcards">
       <div class="numcard"><b>6 省</b><span>「3+3」自由选科：上海、浙江、北京、天津、山东、海南</span></div>
       <div class="numcard"><b>23 省</b><span>已落地「3+1+2」，先定物理还是历史</span></div>
@@ -537,7 +544,7 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
       <div class="fstep"><b>先看选科模式</b>3+3 还是 3+1+2，决定科目怎么选、怎么赋分。</div>
       <div class="fstep"><b>再看志愿填法</b>院校专业组还是专业+院校，决定调剂风险。</div>
       <div class="fstep"><b>再看春考叫法</b>本省中职、普高春季通道叫什么、通向本科还是专科。</div>
-      <div class="fstep"><b>最后看特色通道</b>本省独有的计划和提醒，点开省份详情逐项看。</div>
+      <div class="fstep"><b>最后看全部的路</b>本省特色计划和全国通道一起列，提前报名、户籍学籍条件都标出来。</div>
     </div>
 
     <div class="toolbar">
@@ -562,8 +569,8 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
 
   <section id="shandong">
     <h2>6. 所选省份细看（以山东为例）</h2>
-    <p class="sec-concl"><b>一句话结论：</b>先选你的省份看定位；山东的夏考、春考分工，是理解各省差异的样本。</p>
-    <p class="lead">先选你的省份看一句话定位和要点，再看下面以山东为例的细看：山东是「3+3」选科、专业（类）+学校填志愿的省份，夏季高考和春季高考分工明确，普高孩子走夏季高考，中职孩子走春季高考。</p>
+    <p class="sec-concl">先选你的省份，看清这个省考生全部能走的路；下面再拿山东作例子细看。</p>
+    <p class="lead">先选省份，下面这张表就换成那个省的：怎么考、怎么填志愿、本省特色计划，加上强基、专项、艺体、提前批、港澳等全国通道，全部列在一起。再往下是以山东为例的细看：山东是「3+3」选科、专业（类）+学校填志愿的省份，夏季高考和春季高考分工明确，普高孩子走夏季高考，中职孩子走春季高考。</p>
     <div class="toolbar"><div class="gen-row" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label for="sdProv" style="font-weight:900">选择省份</label><select id="sdProv" aria-label="选择要细看的省份" style="min-height:46px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-weight:700"></select></div><div id="sdCard"></div></div>
     <div class="spot">
       <h3>山东：夏季高考 + 春季高考，两条赛道分工明确</h3>
@@ -573,6 +580,7 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
           <ul>
             <li><strong>3+3：</strong>语数外各 150 分 + 从物理、化学、生物、政治、历史、地理 6 科任选 3 科，选考科目等级赋分（每科 100 分），总分 750。</li>
             <li><strong>志愿：</strong>「专业（类）+学校」为一个志愿，常规批可填 96 个，没有专业调剂——填什么专业就录什么专业，代价是要把 96 个志愿排扎实。</li>
+            <li><strong>强基计划：</strong>山东普高生能报。强基是全国 39 所高校面向各省招生，山东大学、中国海洋大学就在名单里；每年 4 月报名、限报一所，高考后参加校考，高考成绩占 85% 以上。它不在山东特色计划里单列，不代表山东没有。</li>
             <li><strong>综合评价：</strong>2026年山东省本科综合评价试点10所（名单见本页「各类招生高校名单」），高考成绩与校测综合打分，适合成绩不错、综合素质强的孩子冲一冲；须提前报名、参加校测。</li>
             <li><strong>提前批定向：</strong>公费师范生、免费医学生、公费农科生，免学费或有补助，毕业后按协议到基层服务年限，签约前把服务地和年限看清。</li>
           </ul>
@@ -588,7 +596,7 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
           </ul>
         </div>
       </div>
-      <p class="note">一句话：山东普高孩子的主路是夏季高考，综合评价和提前批定向是加分项，高职综评是保底；春季高考是给中职孩子的本科通道，不是普高孩子的「第二次高考」。</p>
+      <p class="note">山东普高孩子的主路是夏季高考，综合评价和提前批定向是加分项，高职综评是保底；春季高考是给中职孩子的本科通道，不是普高孩子的「第二次高考」。</p>
     </div>
 
     <div class="numcards">
@@ -608,8 +616,9 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
         <tr><td data-l="项目"><strong>录取后</strong></td><td data-l="夏季高考">按志愿顺序投档录取</td><td data-l="春季高考">在本省填志愿录取</td><td data-l="高职综评">被录取后不再参加夏季高考录取，想冲本科的别轻易确认</td></tr>
       </tbody>
     </table>
-    <h3 class="block-title">山东家庭最常问的 3 个问题</h3>
+    <h3 class="block-title">山东家庭最常问的 4 个问题</h3>
     <div class="faq">
+      <details><summary>山东普通高中学生能参加强基计划吗？</summary><div class="faqbody"><p>能。强基计划是全国 39 所试点高校面向各省招生，山东考生和外省考生一样能报，山东大学、中国海洋大学就在 39 所名单里。每年 4 月在阳光高考强基计划报名平台报名、限报一所，6 月参加夏季高考，高考后参加校考，综合成绩中高考成绩占 85% 以上。上面选省份时那张表里，强基和三大专项、保送、艺考、体育单招、招飞、军校警校、公费师范、港澳高校等全国通道都列全了，不在「本省特色」里出现，不代表山东没有。</p></div></details>
       <details><summary>普高生能报山东春季高考吗？</summary><div class="faqbody"><p>不能。山东春季高考面向中等职业教育应届毕业生和社会人员，普通高中应届毕业生不能报。它是中职孩子的本科通道，不是普高孩子的「第二次高考」。普高生想提前保底专科，走高职综合评价招生。</p></div></details>
       <details><summary>96 个志愿没有专业调剂，会不会更容易滑档？</summary><div class="faqbody"><p>填什么专业就录什么专业，不会被塞进没填的专业；代价是梯度必须自己排好：前面冲、中间稳、最后保，最后几个填自己真愿意去、位次稳够的学校专业。96 个全填够不着的，才会滑档。</p></div></details>
       <details><summary>山东综合评价只有省内 10 所吗？</summary><div class="faqbody"><p>省内试点 10 所（山东大学、中国海洋大学等，名单在本页「各类招生高校名单」）；另有省外高校面向山东考生开展综合评价招生，2026 年为 9 所，逐年变化、没有省级统一名单，报考前逐校查当年简章是否在山东招生。</p></div></details>
@@ -618,7 +627,7 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
 
   <section id="compare">
     <h2>7. 三种考试模式、两种志愿填法</h2>
-    <p class="sec-concl"><b>一句话结论：</b>选科决定能报什么专业，志愿填法决定调剂风险。</p>
+    <p class="sec-concl">选科决定能报什么专业，志愿填法决定调剂风险。</p>
     <p class="lead">先分清考试模式，再分清志愿单位——这是看懂任何一省政策的两个开关。下表为2026年口径，新疆、西藏2027年首考新高考后按新规则。看表之前，先记住选科的顺序：</p>
     <div class="flow">
       <div class="fstep"><b>先定大方向</b>想学理工医，物理+化学基本躲不开；偏文史政法，历史方向更顺。</div>
@@ -657,7 +666,7 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
 
   <section id="spring">
     <h2>8. 「春季高考」不是一回事</h2>
-    <p class="sec-concl"><b>一句话结论：</b>春考各省完全不同，先确认自己省的叫法和谁能报。</p>
+    <p class="sec-concl">春考各省完全不同，先确认自己省的叫法和谁能报。</p>
     <p class="lead">全国没有统一的春季高考。「春考」在上海是普高生的本科提前场，在山东是中职生的职教高考，在天津是中职、普高分开的分类考试，广东、江苏又有自己的叫法。同名不同命，跨省经验不能套用：先看下面六张卡，再看对比表分清谁能报、能到本科还是专科、录取后还能不能参加夏季高考。</p>
     <div class="grid">
       <div class="card"><span class="tag red">上海春招</span><h3>普高生的本科提前场</h3><p>1 月考语数外（450 分）+ 院校自主测试，参与院校均为本科、专业为特色或应用型试点专业。被录取就锁定本科，不再参加夏季高考录取。</p></div>
@@ -690,7 +699,7 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
 
   <section id="timeline">
     <h2>9. 高中三年，关键节点别错过</h2>
-    <p class="sec-concl"><b>一句话结论：</b>升学最怕错过报名，把高三月份锚点记在日历上。</p>
+    <p class="sec-concl">升学最怕错过报名，把高三月份锚点记在日历上。</p>
     <p class="lead">升学最怕的不是考不好，而是错过报名。下面四张卡是三年大节奏，再往下是高三一年的月份锚点和照着打勾的检查清单。所有月份都是通常安排，每年以本省教育招生考试院和学校当年公告为准。</p>
     <p class="lead">每学期具体做什么，见第 1 板块「高中三年，每学期只做这几件事」；这里只留高三月份锚点和检查清单，避免重复。</p>
 
@@ -716,7 +725,7 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
 
   <section id="choose" class="quiz">
     <h2>10. 我家孩子适合哪条？</h2>
-    <p class="sec-concl"><b>一句话结论：</b>先保主路，再叠加提前报名型通道，最后留保底。</p>
+    <p class="sec-concl">先保主路，再叠加提前报名型通道，最后留保底。</p>
     <p class="lead">点一个最接近的情况，给你一条优先顺序（只是梳理，不是填报建议）。通用顺序是：先保主路，再叠加提前报名型通道，再核倾斜资格，最后留保底。</p>
     <div class="flow">
       <div class="fstep"><b>先保主路</b>普高保夏季高考，中职保职教高考，主路不能丢。</div>
@@ -745,7 +754,7 @@ details.path summary:after,.faq summary:after{color:var(--blue)}
   
   <section id="dict">
     <h2>11. 名词词典：不懂的词在这里查</h2>
-    <p class="sec-concl"><b>一句话结论：</b>不懂的词点正文下划线原地预览，或在这里搜。</p>
+    <p class="sec-concl">不懂的词点正文下划线原地预览，或在这里搜。</p>
     <p class="lead">输入任意名词，比如强基、综合评价、高职单招、双培、外培、赋分、滑档、调剂、一段线、政审，就能看到大白话解释和一个例子。正文里带蓝色下划线的名词不用翻到这里，点一下就在当前页侧边弹出预览，关掉继续读。</p>
     <div class="chips dict-quick" style="margin:0 0 14px"><button class="chip" data-dq="强基">强基</button><button class="chip" data-dq="综合评价">综合评价</button><button class="chip" data-dq="高职单招">高职单招</button><button class="chip" data-dq="双培">双培</button><button class="chip" data-dq="外培">外培</button><button class="chip" data-dq="赋分">赋分</button><button class="chip" data-dq="滑档">滑档</button><button class="chip" data-dq="调剂">调剂</button><button class="chip" data-dq="一段线">一段线</button><button class="chip" data-dq="政审">政审</button><button class="chip" data-dq="">全部 78 条</button></div>
     <div class="dict-tools"><input type="search" id="dictQ" placeholder="搜索名词：强基 / 综合评价 / 高职单招 / 双培 / 外培 / 赋分…" aria-label="搜索名词"></div>
@@ -832,7 +841,7 @@ var PROVS=[
 ["安徽","华东","3+1+2","第四批 2021 启动 · 2024 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组平行志愿","对口升学 + 高职分类考试","中职对口升学与高职分类考试并行，本科专科计划以当年为准。","地方专项、定向师范与医学生","考生大省，省内本科计划竞争激烈，专项资格提前核对。"],
 ["福建","华东","3+1+2","第三批 2018 启动 · 2021 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组平行志愿","高职院校分类考试","面向中职与普高分别组织，文化+职业技能，含本科与专科计划。","地方专项、免费师范与医学生","分类考试是福建职教升学主通道，录取后一般不再参加普通高考录取。"],
 ["江西","华东","3+1+2","第四批 2021 启动 · 2024 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组平行志愿","三校生对口升学 + 高职单招","中职三校生对口升学，高职单招提前锁定专科。","地方专项、定向培养","农村考生多，地方专项与定向计划覆盖面值得重点看。"],
-["山东","华东","3+3","第二批 2017 启动 · 2020 首考","750","语数外 + 6 科任选 3 科，选考等级赋分","专业（类）+学校，常规批 96 个志愿","春季高考 + 高职单招/综合评价招生","春考面向中职应届与社会人员，普高应届不能报；总分 750、30 个专业类别；普高专科保底走高职综合评价招生。","综合评价试点10所（名单见本页高校名单列全）、公费师范生、免费医学生、公费农科生","详见本页「所选省份细看」；考生大省，96 志愿无调剂。"],
+["山东","华东","3+3","第二批 2017 启动 · 2020 首考","750","语数外 + 6 科任选 3 科，选考等级赋分","专业（类）+学校，常规批 96 个志愿","春季高考 + 高职单招/综合评价招生","春考面向中职应届与社会人员，普高应届不能报；总分 750、30 个专业类别；普高专科保底走高职综合评价招生。","综合评价试点10所（名单见本页「各类招生高校名单」）、公费师范生、免费医学生、公费农科生","考生大省，96 个志愿没有专业调剂，梯度要自己排扎实；普高应届不能报春季高考，专科保底走高职综合评价招生。"],
 ["河南","华中","3+1+2","第五批 2022 启动 · 2025 首考","750","语数外 + 物理/历史选一 + 四科选二","混合：本科批 48 个院校专业组志愿，提前批与艺体批 64 个专业+院校志愿","对口升学 + 高职单招","中职对口升学规模大，高职单招面向普高与中职。","地方专项、免费医学生、优师计划","全国考生第一大省；志愿混合模式全国独一份，填报时分清批次规则。"],
 ["湖北","华中","3+1+2","第三批 2018 启动 · 2021 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组平行志愿","技能高考 + 高职单招","技能高考面向中职生，文化+技能、按专业类别，可升本科专科；普高走高职单招保底。","地方专项、定向培养","技能高考是湖北职教品牌，技能成绩占比高，适合动手能力强的中职生。"],
 ["湖南","华中","3+1+2","第三批 2018 启动 · 2021 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组平行志愿","对口升学 + 高职单招","中职对口升学与高职单招并行。","地方专项、公费师范与医学生、定向培养","公费定向培养体系较完善，基层定向计划多。"],
@@ -911,7 +920,7 @@ var TERM_GLOSS=[
 function glossFor(p){
   var text=p[7]+" "+p[8]+" "+p[9]+" "+p[10]; var seen={}; var out=[];
   TERM_GLOSS.forEach(function(t){ if(text.indexOf(t[0])!==-1 && !seen[t[0]]){seen[t[0]]=1; out.push('<li><b>'+esc(t[0])+'：</b>'+esc(t[1])+'</li>');} });
-  return out.length?'<div class="gloss"><b>本省出现的名称，逐个解释：</b><ul>'+out.join("")+'</ul></div>':'';
+  return out.length?'<div class="gloss"><b>本省这些名称是什么意思：</b><ul>'+out.join("")+'</ul></div>':'';
 }
 
 var QUIZ={
@@ -924,7 +933,7 @@ rural:"<strong>优先顺序：</strong>先核三大专项资格（户籍、学�
 };
 
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-/* 每条途径的一句话结论与时间轴（由条目正文提炼，月份为通常安排） */
+/* 每条途径开头最要紧的一句与时间顺序（月份为通常安排） */
 var PATH_EXTRA=[
 ["绝大多数孩子的唯一主路，其他特殊计划大多也要看高考分。",["高一高二选科","高三上学期报名体检","6 月考试","出分填志愿","投档录取"]],
 ["高考前提前锁定专科的保底路，确认录取就等于放弃 6 月高考录取。",["高三上学期留意简章","3—4 月报名考试","公布预录取名单","确认录取锁定","秋季入学"]],
@@ -974,8 +983,8 @@ function pathInnerHtml(p,i){
   var ex=PATH_EXTRA[i]||["",[]];
   var steps=ex[1].map(function(t,k){return '<span class="pt-step"><span>'+(k+1)+'</span>'+esc(t)+'</span>'}).join("");
   return '<div class="meta-row"><span class="meta-pill"><b>提前准备：</b>'+esc(p[8])+'</span><span class="meta-pill"><b>大概花费：</b>'+esc(p[9])+'</span></div>'+
-  (ex[0]?'<p class="conclusion"><b>一句话结论：</b>'+esc(ex[0])+'</p>':'')+
-  (steps?'<div class="ptimeline"><span class="pt-label">时间轴</span>'+steps+'</div>':'')+
+  (ex[0]?'<p class="conclusion">'+esc(ex[0])+'</p>':'')+
+  (steps?'<div class="ptimeline"><span class="pt-label">时间顺序</span>'+steps+'</div>':'')+
   '<dl><dt>①这是什么</dt><dd>'+esc(p[2])+'</dd><dt>②谁能报</dt><dd>'+esc(p[3])+'</dd><dt>③如何招生</dt><dd>'+esc(p[4])+'</dd><dt>④需要准备啥</dt><dd>'+esc(p[5])+'</dd><dt>⑤适合谁</dt><dd>'+esc(p[6])+'</dd><dt>⑥常见坑</dt><dd>'+esc(p[7])+'</dd></dl>'+
   '<div class="gloss" data-no-linkify="1"><b>官方文件 / 入口（点进去看原文）：</b><ul>'+links+'</ul><p style="margin:6px 0 0;color:var(--muted)">链接均为当年官方文件或注明发布时间的文件；标「入口」的是报名/查询系统。每年到对应月份发布当年简章，以当年公告为准。</p></div>';
 }
@@ -1008,29 +1017,113 @@ function render(){
     el.addEventListener("click",function(){openProv(el.getAttribute("data-name"))});
   });
 }
+/* 每个省考生能上大学的全部路：本省叫法与特色计划 + 全国通道。
+   全国通道指制度全国都有、面向各省招生，但名额按省投放，资格条件各有不同。 */
+function provRoutesHtml(p){
+  var n=esc(p[0]);
+  function badge(txt,cls){return '<span class="tag '+(cls||"")+'">'+txt+'</span>'}
+  function item(name,badges,desc){
+    return '<li><strong>'+name+'</strong>'+badges.map(function(b){return badge(b[0],b[1])}).join("")+'<br>'+desc+'</li>';
+  }
+  function group(title,sub,items){
+    return '<div class="rgroup"><p class="rg-title">'+title+'</p><p class="rg-sub">'+sub+'</p><ul class="rlist">'+items.join("")+'</ul></div>';
+  }
+  var early=["要提前报名","amber"], qual=["看户籍/学籍","blue"], vol=["填志愿时报","teal"];
+  var beijing = p[0]==="北京" ? [
+    item("双培计划",[vol],"北京考生专属：学籍在北京市属高校，前几年去在京中央高校上课，毕业证是市属高校的。参加北京高考，在本科提前批普通类 B 段填志愿，按考生所在区计划录取。"),
+    item("外培计划",[vol],"北京考生专属：市属高校和境外高校分段培养。2026 年未安排外培计划招生，是否恢复以当年招生计划为准。"),
+    item("北京农村专项",[qual,vol],"只限户籍和学籍都在门头沟、房山、通州、顺义、昌平、大兴、怀柔、平谷、密云、延庆 10 个区、且为农业户口的北京考生，先过资格审核，再在本科提前批普通类 B 段填志愿。")
+  ] : [];
+  var shandongQiangji = p[0]==="山东" ? "山东大学、中国海洋大学就在这 39 所名单里。" : "39 所名单见本页「各类招生高校名单」。";
+  return '<div class="routes">'+
+  '<h4 class="block-title" style="font-size:21px;margin:22px 0 4px">'+n+'考生能上大学的路，全部列在这里</h4>'+
+  '<p>不管在哪个省，路都分两类：一类是本省自己的叫法和计划，一类是全国性的通道。'+n+'也一样——<strong>强基计划、艺考、体育单招、高水平运动队、招飞、军校警校、港澳高校这些面向各省招生，'+n+'考生能报</strong>，不在下面「本省特色计划」里单列，不代表'+n+'没有。另有几类要看条件：三大专项看实施区域，保送看四类资格，优师计划、免费医学定向看定向县，民族班预科看民族资格——本省没有实施区域或定向名额的，就报不了，下面逐条标清。名额按省投放，'+n+'今年到底招多少人，以'+n+'教育考试院当年招生计划和学校招生简章为准。点带下划线的名称，能原地看这条路的详细讲法，不用离开这一页。</p>'+
+  '<p>'+badge("要提前报名","amber")+'错过时间，出分后补不了　'+badge("看户籍/学籍","blue")+'资格不够，填了也无效　'+badge("填志愿时报","teal")+'不用单独报名，高考后填志愿</p>'+
+
+  group("一、主路：先分清普高还是中职","绝大多数孩子走这里，先把这一组看清，再看后面的特殊通道。",[
+    item("普通高考（夏季高考）",[["普高主路","red"],["高三上学期报名","amber"]],
+      "本科和专科都靠它录取。"+n+"考："+esc(p[5])+"；志愿填法："+esc(p[6])+"。通常高三上学期报名、体检，6 月考试，出分后填志愿。强基、综合评价、专项、艺体等很多特殊计划，最后也要看高考分数。选科要提前想清，选错科目可能报不了想学的专业。"),
+    item(esc(p[7]),[["看谁能报","blue"]],
+      esc(p[8])+"这是"+n+"自己的叫法和分工，外省的同名考试不能套过来。报名时间、专业类别和能报的学校，以"+n+"教育考试院当年文件为准。"),
+    item("高职单招 / 自主招生 / 分类考试 / 提前招生（专科保底）",[early],
+      "高考前由高职学校自己组织考试、提前录取专科，各省叫法不同，"+n+"的叫法见上一条，两者可能同属本省春季分类招生体系。通常 3—4 月报名考试，普高生和中职生谁能报各省不同。最重要的一条：被正式录取后，通常不能再参加当年普通高考录取，它是保底，不是免费试一次。"),
+    item(n+"本省特色计划",[["本省独有 / 重点","teal"]],
+      esc(p[9])+"。这是"+n+"和外省不一样的地方，但不是全部的路——全国通道在下面几组里，"+n+"考生一样能报。")
+  ].concat(beijing))+
+
+  group("二、要提前报名，错过就补不了","这一组是全国性的制度，但不是每条每个省都有名额：强基、综合评价、艺体、招飞面向各省招生，三大专项和保送看实施区域与资格。都有自己的报名时间，别等出分才想起来。",[
+    item("强基计划",[early],
+      "39 所试点高校选拔基础学科和国家急需方向的学生，"+n+"普通高中学生能报。"+shandongQiangji+"每年 4 月在阳光高考强基计划报名平台报名、限报一所，6 月参加高考，高考后参加校考，综合成绩中高考成绩占 85% 以上。适合成绩优异、真心喜欢基础学科的人，或数学物理等学科竞赛获奖达到破格条件的人。"),
+    item("综合评价招生",[early],
+      "高考成绩加学校测试（校测）合成总分录取，必须提前报名、参加校测。不是每个省都有省级试点，学校是否在"+n+"招生要逐校看当年招生简章；也有面向全国多省招生的，如北京外国语大学 2026 年综合评价实施省份共 31 个。"+n+"本省的试点情况见上面「本省特色计划」。"),
+    item("三大专项：国家专项计划、地方专项计划、高校专项计划",[qual,early],
+      "给脱贫地区和农村学生的单独名额，单独填志愿、单独录取。共同门槛是户籍和学籍：本人连续 3 年以上户籍、户籍所在县高中连续 3 年学籍并实际就读，还要在实施区域内；国家专项不要求农村户口，地方专项和高校专项看农村户籍。资格要在高三提前申报、审核、公示，不是出分后自动享受。不在实施区域、户籍学籍不连续的，报不了。还要注意：不是每个省三类都有。国家专项面向脱贫地区，北京、上海、天津、广东没有国家专项实施区域，当地考生报不了国家专项；高校专项、地方专项的实施区域由各省确定，有的省只设其中一类或本地农村专项，如北京只设市属高校农村专项、天津只设地方农村专项。"+n+"今年设哪几类、实施区域包括哪些县，先查"+n+"教育考试院当年专项计划通知，再谈自己够不够资格。"),
+    item("保送生",[["看资格","blue"]],
+      "不用参加高考录取、直接被大学录取的极少数人，只有四类：学科奥林匹克竞赛国家集训队成员、16 所具有推荐资格的外国语中学推荐的优秀学生、公安英烈子女、退役运动员。普通学生申请不到这个资格，网上卖保送名额的都是骗局，不要当升学计划。"),
+    item("少年班和英才班",[early],
+      "招年龄小、数理天赋特别突出的学生提前进大学：少年班 3 所（中国科学技术大学、西安交通大学、东南大学），另有清华数学英才班、北京大学物理卓越计划。年龄、年级卡得很严，多为高二及以下，各校秋冬季发布简章报名。普通孩子不必为它打乱正常学习节奏。"),
+    item("艺术类招生（艺考）",[early,["提前训练","amber"]],
+      "美术与设计、音乐、舞蹈、表（导）演、播音与主持、书法等，先参加"+n+"省级统考，再结合高考文化课录取；少数学校专业另有校考，参加校考须先通过对应类别省统考。高三上学期高考报名时同时报统考，冬季考试，专业训练通常从高一高二开始。现在文化课要求不低，统考类别和可报专业必须对应。"),
+    item("体育类专业招生（体育统招）",[["省统考","amber"]],
+      "参加"+n+"全省体育专业统考，再参加高考，按综合成绩录取体育教育、社会体育等专业。不要求运动员等级证书，有一定体育专长、身体合格就能报。文化课和专业都要过线。"),
+    item("体育单招",[early,["看运动员证书","blue"]],
+      "运动训练、武术与民族传统体育专业单独招生。须有二级（含）以上运动员技术等级称号，证书项目和报考项目一致。每年 12 月起在体育单招系统注册报名、最多报 2 所，3 月单独考文化课，再参加体育专项全国统考。被录取后不再参加普通高考录取。没有等级证书的人报不了。"),
+    item("高水平运动队",[["看运动员证书","blue"]],
+      "大学招体育水平很高的学生，入学后代表学校比赛，读普通专业或体育学类专业。须有一级运动员（含）以上技术等级称号，专业测试全部全国统考，还必须参加普通高考、文化成绩达到学校要求。名额和项目很少，只有二级证书的应看体育单招。"),
+    item("招飞（空军、海军、民航飞行员）",[early,["看身体和政审","blue"]],
+      "高三上学期 9—10 月就开始报名初选，之后复选、定选、体检、心理选拔、政治考核，参加高考后在提前批录取。空军招飞须选考物理，海军招飞须选考物理和化学；视力、身高、年龄、成绩都有硬标准，体检一票否决项多。等高考结束再想起来，全晚了。")
+  ])+
+
+  group("三、提前批和定向：多在填志愿时报，免学费但有服务期","这一组不用提前单独报名为主，关键是签协议前把服务地点和年限看清；有几条看户籍学籍、有没有定向名额。",[
+    item("军校、警校等提前批",[vol,["看身体和政审","blue"]],
+      "军队院校、公安院校公安专业、司法、消防、海关等在普通批之前录取：没录上不影响普通批，录上了不能再参加普通批。高考后按"+n+"通知参加政治考核、填提前批志愿，划线后参加面试、体检、体能测试。年龄、身体、政审都有硬标准；警校毕业还要参加公安机关考试录用才能入警。没有内部指标，许诺保录取的不要信。"),
+    item("公费师范生",[vol],
+      "国家或地方出钱培养师范生，免学费、免住宿费、发生活补助，毕业后回生源省到中小学当老师。部属 6 所师范大学实行本科加硕士衔接培养，毕业后从事中小学教育教学工作 6 年以上；地方公费师范生由"+n+"确定的省属师范院校招生。高考后在本科提前批填志愿，录取后签协议，"+n+"今年有哪些学校和名额查当年招生计划。"),
+    item("优师计划（优师专项）",[vol,["看定向县","blue"]],
+      "为脱贫县和陆地边境县中小学定向培养老师，免学费、补助生活费，毕业后到定向县学校任教不少于 6 年。国家优师由部属 6 所师范大学承担，地方优师由各省确定的师范院校承担。只有有定向县计划的省份和县才有这个名额，"+n+"今年有没有、定向到哪个县，查本省当年文件。"),
+    item("免费医学定向生（农村订单定向免费医学生）",[qual,vol],
+      "国家出钱培养基层医生，免学费住宿费、补助生活费，毕业后参加住院医师规范化培训，完成后到乡镇卫生院等基层医疗机构服务 6 年以上。通常要求本人及父母一方户籍在定向县、本人当地连续 3 年以上户籍、户籍所在县高中连续 3 年学籍并实际就读。先申报资格审核公示，再在提前批填志愿，录取后签就业协议。"),
+    item("公费农科生等地方定向培养",[["看本省项目","blue"],vol],
+      "各省自己出钱定向培养教师、医生、农技人员等，免学费或有补助，毕业后回基层单位服务。项目名字、培养院校和定向单位由各省逐年公布，没有全国统一名单，只看"+n+"教育考试院和学校招生章程当年公布的项目。"),
+    item("民族班和预科班",[["看民族资格","blue"],vol],
+      "面向少数民族考生的倾斜政策：预科先读一年预备课程，合格后转入本科专业，要多读一年、转入什么专业看预科成绩；民族班单独编班或单独划线录取。招生院校以民族院校和西部省份高校为主，"+n+"今年有哪些计划、加分和报考资格怎么算，以本省当年文件为准。")
+  ])+
+
+  group("四、港澳、中外合作和出国：费用高，报名方式不一样","这一组不靠本省志愿体系为主，预算和英语要提前算清。",[
+    item("港澳高校",[early,["费用高","amber"]],
+      "可面向内地招本科生的港澳高校共 21 所（香港 15 所、澳门 6 所），"+n+"考生能申请。其中香港中文大学、香港珠海学院走高考统招填志愿，其余独立招生，自己去学校官网申请，用高考成绩加英语成绩、面试录取，报名在高考前就开始，至少提前半年到 1 年准备。学费生活费远高于内地公办大学。"),
+    item("中外合作办学",[vol,["费用高","amber"]],
+      "国内大学和国外大学合作办专业或学院，高考后填志愿录取，在国内上课，部分课程外教授课或到国外学习一段时间。报考前先在教育部中外合作办学监管平台查项目是否经审批，查不到的不要报；学费通常每年数万元，分清计划内统招和计划外项目。"),
+    item("出国留学（直接申请境外大学）",[early,["费用高","amber"]],
+      "直接向国外大学申请，用高中成绩、语言成绩等材料录取，不占高考志愿名额。要提前 1—2 年准备语言考试和申请材料，并把四年学费生活费总账算清。警惕中介保录取和野鸡大学，只走学校官网。"),
+    item("华侨港澳台联考",[["内地考生不能报","amber"]],
+      "这是华侨、香港、澳门、台湾学生考内地大学的单独考试，"+n+"的内地普通考生不能参加。别和上面「港澳高校」混为一谈：一个是港澳台学生来内地，一个是内地学生去港澳。")
+  ])+
+
+  group("五、专科之后和成人学历","先上专科不是终点，工作后也能补学历，但应届生不要拿这一组当主路。",[
+    item("贯通培养（3+2、3+4 等）",[vol],
+      "中职、专科、本科几个阶段连起来读，名字里的数字就是每段读几年。中间有转段考试，合格才能进入下一阶段，不等于直升本科；专业基本锁定，中途想换专业很难。项目和转段要求看"+n+"考试院和学校当年招生章程。"),
+    item("专升本",[["专科大三考","teal"]],
+      "专科生大三时参加"+n+"专升本考试，考上后到本省本科学校再读 2 年左右，拿全日制本科毕业证。只能报本省本科院校，专业对口限制多，所以专科阶段选专业时就要想到这一步。"),
+    item("成人高考、自学考试、开放大学",[["工作后补学历","teal"]],
+      "成人高考参加全国统一入学考试后业余学习，自考自己一门门考过所有科目，开放大学注册入学网上学习，都是非全日制为主。适合工作后补专科本科学历，应届生优先走全日制统招。报名只走本省教育考试院和开放大学官方渠道，学信网查不到的学历是假的。")
+  ])+
+
+  '<p class="note">按孩子情况筛着看：成绩靠前先看强基、综合评价、专项；成绩中游保住普通高考，再看提前批定向；本科悬先看高职单招保底专科；中职生看本省职教通道冲本科；有艺体特长看艺考、体育统考、体育单招、高水平运动队；农村或脱贫地区户籍先核三大专项和定向培养的资格。每条路的详细讲法（谁能报、怎么报名考试、要准备啥、有什么坑、官方链接）在本页「32 条升学路」里，点上面的名称也能原地打开。</p>'+
+  '</div>';
+}
 function openProv(name){
   var p=PROVS.filter(function(x){return x[0]===name})[0]; if(!p)return;
   document.getElementById("sheet").innerHTML='<button class="close" id="closeBtn" aria-label="关闭">✕</button>'+
   '<span class="tag '+(p[2]==="3+3"?"red":p[2]==="传统"?"amber":"blue")+'">'+p[2]+' 模式</span><span class="tag">'+p[1]+'</span><span class="tag">总分 '+p[4]+'</span>'+
   '<h3>'+p[0]+'高考政策</h3><p style="color:var(--muted);margin:0">'+p[3]+'</p>'+
-  '<p class="conclusion"><b>一句话定位：</b>'+esc(p[0])+'是「'+esc(p[2])+'」模式，总分 '+esc(p[4])+'，志愿填法为'+esc(p[6])+'；春季与职教通道叫「'+esc(p[7])+'」。</p>'+
+  '<p class="conclusion">'+esc(p[0])+'是「'+esc(p[2])+'」模式，总分 '+esc(p[4])+'，志愿填法为'+esc(p[6])+'；春季与职教通道叫「'+esc(p[7])+'」。</p>'+
   '<h4 class="block-title" style="font-size:19px;margin:20px 0 4px">考试与志愿</h4>'+
   '<dl class="kv"><dt>考试科目</dt><dd>'+esc(p[5])+'</dd><dt>志愿填法</dt><dd>'+esc(p[6])+'</dd></dl>'+
-  '<h4 class="block-title" style="font-size:19px;margin:20px 0 4px">春考 / 职教通道</h4>'+
-  '<p style="margin:6px 0 0"><strong>'+esc(p[7])+'。</strong>'+esc(p[8])+'</p>'+
-  '<h4 class="block-title" style="font-size:19px;margin:20px 0 4px">特色通道</h4>'+
-  '<p style="margin:6px 0 0">'+esc(p[9])+'</p>'+
   '<div class="checklist"><strong>本省提醒：</strong>'+esc(p[10])+'</div>'+
+  provRoutesHtml(p)+
   glossFor(p)+
-  '<h4 class="block-title" style="font-size:19px;margin:20px 0 4px">全国通用通道，在'+esc(p[0])+'同样要提前准备</h4>'+
-  '<ul><li><strong>强基计划：</strong>39 所试点高校，每年 4 月报名、限报一所，高考后参加校考。</li>'+
-  '<li><strong>综合评价：</strong>高考分加校测合成录取，必须提前报名参加校测，学校名单逐校查当年简章。</li>'+
-  '<li><strong>三大专项：</strong>国家、地方、高校专项先核户籍、学籍和实施区域，提前申报审核公示。</li>'+
-  '<li><strong>艺体与提前批：</strong>艺考省级统考、体育单招、招飞、军校警校、公费师范和免费医学生，都有自己的报名时间和身体、政审要求。</li>'+
-  '<li><strong>港澳高校：</strong>21 所可面向内地招生，多数独立招生自己申请，报名在高考前就开始。</li></ul>'+
-  '<p style="color:var(--muted)">上面每个名词都能点开原地预览，不用离开这个详情页；关掉预览就回到这里。</p>'+
-  '<div class="gloss"><b>官方入口：</b><a href="'+PROV_LINKS[p[0]][1]+'" target="_blank" rel="noopener">'+PROV_LINKS[p[0]][0]+'官网</a> — 点进去看本省高考报名、招生计划、志愿填报和录取通知，每年以当年公告为准。</div>'+
-  '<p class="note">全国通用通道（强基、综合评价、艺体、专项、定向、港澳等）在'+p[0]+'同样按国家与本省当年规则执行，见本页「每条路讲透」。招生计划与资格细则以'+p[0]+'教育考试院当年文件为准。</p>';
+  '<div class="gloss"><b>官方入口：</b><a href="'+PROV_LINKS[p[0]][1]+'" target="_blank" rel="noopener">'+PROV_LINKS[p[0]][0]+'官网</a> — 点进去看本省高考报名、招生计划、志愿填报和录取通知，每年以当年公告为准。</div>';
   linkifyBlocks(document.getElementById("sheet"));
   document.getElementById("overlay").classList.add("show");
   document.getElementById("closeBtn").addEventListener("click",closeSheet);
@@ -1487,8 +1580,9 @@ if(/^#(path|term)-\d+$/.test(location.hash))gotoTarget(location.hash.slice(1));
   function renderGen(){
     if(!genOut||!genProv)return;
     var p=provByName(genProv.value);if(!p)return;
-    genOut.innerHTML='<p class="conclusion" style="margin-top:0"><b>'+esc(p[0])+'定位：</b>「'+esc(p[2])+'」模式，总分 '+esc(p[4])+'，志愿填法为'+esc(p[6])+'；春季与职教通道叫「'+esc(p[7])+'」。'+esc(p[10])+'</p>'+
+    genOut.innerHTML='<p class="conclusion" style="margin-top:0">'+esc(p[0])+'是「'+esc(p[2])+'」模式，总分 '+esc(p[4])+'，志愿填法为'+esc(p[6])+'；春季与职教通道叫「'+esc(p[7])+'」。'+esc(p[10])+'</p>'+
       QUIZ[genQ]+
+      '<p style="margin:12px 0 0">上面是按孩子情况排的优先顺序，不是全部。'+esc(p[0])+'考生能走的全部路——本省特色计划，加上强基、三大专项、保送、艺考、体育单招、招飞、军校警校、公费师范、港澳高校等全国通道（哪些看实施区域和资格，详情里逐条标明）——点下面「看'+esc(p[0])+'完整详情」全部列出来。</p>'+
       '<div class="gen-btns"><button type="button" class="btn-primary" id="genDetail" style="flex:0 1 auto">看'+esc(p[0])+'完整详情</button>'+
       '<a class="btn-ghost" style="flex:0 1 auto" href="#shandong">所选省份细看</a>'+
       '<a class="btn-ghost" style="flex:0 1 auto" href="#paths">去 32 条途径细读</a></div>';
@@ -1499,11 +1593,12 @@ if(/^#(path|term)-\d+$/.test(location.hash))gotoTarget(location.hash.slice(1));
   function renderSd(){
     if(!sdCard||!sdProv)return;
     var p=provByName(sdProv.value);if(!p)return;
-    sdCard.innerHTML='<p class="conclusion"><b>一句话定位：</b>'+esc(p[0])+'是「'+esc(p[2])+'」模式，总分 '+esc(p[4])+'，志愿填法为'+esc(p[6])+'；春季与职教通道叫「'+esc(p[7])+'」。</p>'+
-      '<dl class="kv"><dt>考试科目</dt><dd>'+esc(p[5])+'</dd><dt>春考 / 职教</dt><dd><strong>'+esc(p[7])+'。</strong>'+esc(p[8])+'</dd>'+
-      '<dt>特色通道</dt><dd>'+esc(p[9])+'</dd><dt>本省提醒</dt><dd>'+esc(p[10])+'</dd></dl>'+glossFor(p)+
+    sdCard.innerHTML='<p class="conclusion">'+esc(p[0])+'是「'+esc(p[2])+'」模式，总分 '+esc(p[4])+'，志愿填法为'+esc(p[6])+'；春季与职教通道叫「'+esc(p[7])+'」。</p>'+
+      '<dl class="kv"><dt>考试科目</dt><dd>'+esc(p[5])+'</dd><dt>志愿填法</dt><dd>'+esc(p[6])+'</dd></dl>'+
+      '<div class="checklist"><strong>本省提醒：</strong>'+esc(p[10])+'</div>'+
+      provRoutesHtml(p)+glossFor(p)+
       '<div class="gen-btns" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" class="btn-primary" id="sdDetail" style="flex:0 1 auto">打开'+esc(p[0])+'完整详情</button></div>'+
-      (p[0]==="山东"?'<p style="color:var(--muted)">下面是山东的细看内容；换其他省份时，上面的定位和要点随之更新，完整详情点按钮看。</p>':'<p style="color:var(--muted)">下面保留山东细看作对照样本；'+esc(p[0])+'的完整详情点上面按钮看。</p>');
+      (p[0]==="山东"?'<p style="color:var(--muted)">上面是山东考生全部能走的路。下面再把山东的夏季高考、春季高考细看一遍；换其他省份时，上面这张表随之换成那个省的。</p>':'<p style="color:var(--muted)">上面已经是'+esc(p[0])+'考生全部能走的路。下面保留山东细看作对照，看看一个省的夏考、春考怎么分工。</p>');
     linkifyBlocks(sdCard);
     var b=document.getElementById("sdDetail");
     if(b)b.addEventListener("click",function(){openProv(p[0])});
