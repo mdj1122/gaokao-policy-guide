@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>各地区高考政策 · 一个孩子有多少条路进大学</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5;--paper:#fff;--ink:#16233b;--muted:#5b6b82;--line:#d8e0ea;
+  --navy:#16233b;--red:#c8402a;--teal:#0e7c7b;--amber:#d9930d;--blue:#2b5ea7;--violet:#6c4ab0;
+  --soft:#f3f6fa;--chip:#e7edf5;--shadow:0 10px 30px rgba(22,35,59,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1522;--paper:#162033;--ink:#eef2f8;--muted:#a7b4c7;--line:#2a3a55;--navy:#0b1220;--soft:#1b2942;--chip:#223352;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{min-height:40px;font:inherit}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.hero{background:var(--navy);color:#fff;padding:44px 0 34px;position:relative;overflow:hidden}
+.hero:before{content:"高考";position:absolute;right:-10px;top:-38px;font-family:"Noto Serif SC",serif;font-weight:900;font-size:210px;color:rgba(255,255,255,.06);letter-spacing:.05em}
+.hero .kicker{color:#ffb59f;font-weight:700;letter-spacing:.14em;font-size:13px}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(32px,6vw,58px);line-height:1.18;margin:12px 0 14px;max-width:820px}
+.hero p{max-width:820px;color:#d7e1ef;font-size:17px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px;position:relative}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:32px;line-height:1.1;font-family:"Noto Serif SC",serif}
+.stat span{color:#c6d3e6;font-size:13px}
+.alert{background:#fff3e8;color:#6b3410;border:1px solid #f0c9a8;border-radius:14px;padding:16px 18px;margin:22px 0}
+@media(prefers-color-scheme:dark){.alert{background:#332211;color:#ffd9ae;border-color:#6b4a22}}
+nav{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.05)}
+nav .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 13px;border-radius:999px;background:var(--chip);min-height:40px;display:inline-flex;align-items:center}
+section{padding:38px 0 8px}
+h2{font-family:"Noto Serif SC",serif;font-size:clamp(26px,4vw,38px);margin:0 0 8px;line-height:1.25}
+.lead{color:var(--muted);max-width:860px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px;font-size:19px}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:700;margin:0 4px 6px 0}
+.tag.red{background:#fbe3dd;color:#8f2714}.tag.teal{background:#d9f0ef;color:#075e5d}.tag.amber{background:#fdeecb;color:#7a5200}.tag.blue{background:#dfeafb;color:#1d4b86}
+@media(prefers-color-scheme:dark){.tag.red{background:#4a2119;color:#ffb59f}.tag.teal{background:#123c3b;color:#8fe0dc}.tag.amber{background:#453410;color:#ffd98a}.tag.blue{background:#1d3355;color:#a9c8f5}}
+details.path{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+details.path summary{cursor:pointer;padding:17px 18px;font-weight:900;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.path summary::-webkit-details-marker{display:none}
+details.path summary:after{content:"＋";color:var(--red);font-size:22px}
+details.path[open] summary:after{content:"－"}
+.pathbody{padding:0 18px 18px;border-top:1px solid var(--line)}
+.pathbody dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;margin:14px 0 0}
+.pathbody dt{font-weight:900;color:var(--red)} .pathbody dd{margin:0}
+.toolbar{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
+.toolbar .row{display:flex;gap:10px;flex-wrap:wrap}
+.toolbar input[type=search]{flex:1 1 240px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.provgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.prov{text-align:left;background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:14px;padding:15px;cursor:pointer;color:var(--ink);box-shadow:var(--shadow)}
+.prov:hover{transform:translateY(-2px)} .prov{transition:transform .15s}
+.prov.m33{border-top-color:var(--red)} .prov.trad{border-top-color:var(--amber)}
+.prov b{font-size:21px;font-family:"Noto Serif SC",serif}
+.prov small{display:block;color:var(--muted);margin-top:3px}
+.prov .meta{font-size:13px;margin-top:9px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);font-size:15px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.step b{color:var(--red)}
+.quiz button{margin:0 8px 8px 0}
+#quizOut{background:var(--soft);border:1px dashed var(--line);border-radius:14px;padding:16px;margin-top:8px}
+.spot{background:linear-gradient(135deg,var(--paper),var(--soft));border:2px solid var(--red);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.spot h3{font-family:"Noto Serif SC",serif;font-size:26px;margin:0 0 10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ul{padding-left:20px;margin:8px 0} li{margin:5px 0}
+footer{padding:36px 0 48px;color:var(--muted);font-size:14px}
+.overlay{position:fixed;inset:0;background:rgba(8,14,26,.62);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+.sheet{background:var(--paper);color:var(--ink);width:min(860px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:24px}
+@media(min-width:760px){.overlay{align-items:center;padding:24px}.sheet{border-radius:22px}}
+.sheet h3{font-family:"Noto Serif SC",serif;font-size:32px;margin:0 40px 4px 0}
+.close{position:sticky;float:right;border:0;background:var(--chip);color:var(--ink);width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:9px 16px;margin-top:16px}
+.kv dt{font-weight:900;color:var(--red)} .kv dd{margin:0}
+.note{background:var(--soft);border-radius:12px;padding:13px 15px;margin-top:16px}
+@media(max-width:900px){.grid,.timeline{grid-template-columns:1fr 1fr}.provgrid{grid-template-columns:1fr 1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){
+  .grid,.timeline,.cols{grid-template-columns:1fr}.provgrid{grid-template-columns:1fr 1fr}
+  .pathbody dl,.kv{grid-template-columns:1fr}.pathbody dt,.kv dt{margin-top:6px}
+  table,thead,tbody,tr,th,td{display:block} thead{display:none}
+  tr{border-bottom:2px solid var(--line);padding:8px 0} td{border:0;padding:6px 14px}
+  td:before{content:attr(data-l) "：";font-weight:900;color:var(--red)}
+  .hero:before{font-size:130px}
+}
+
+.beginner{background:var(--paper);border:2px solid var(--teal);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.beginner h3{margin:0 0 8px;font-size:22px}
+.sem{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.sem .step h3{font-size:17px}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.meta-pill{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.meta-pill b{color:var(--red)}
+.pathbody dl{grid-template-columns:150px 1fr}
+.dict-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.dict-tools input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.dictgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.term{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px}
+.term h3{margin:0 0 5px;font-size:17px;color:var(--navy)}
+@media(prefers-color-scheme:dark){.term h3{color:var(--ink)}}
+.term p{margin:0;color:var(--muted);font-size:14px}
+.term .ex{margin-top:8px;color:var(--ink);font-size:13px;background:var(--soft);border-radius:9px;padding:8px 10px}
+.gloss{margin-top:14px;background:var(--soft);border-radius:12px;padding:13px 15px}
+.gloss b{color:var(--red)}
+.checklist{background:#fff8e6;border:1px solid #ecd28a;color:#5c4300;border-radius:14px;padding:16px 18px;margin:16px 0}
+@media(prefers-color-scheme:dark){.checklist{background:#332a10;color:#ffe1a0;border-color:#6b5a22}}
+@media(max-width:900px){.sem,.dictgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.sem,.dictgrid{grid-template-columns:1fr}.pathbody dl{grid-template-columns:1fr}}
+a.term-link{color:#1d4b86;font-weight:700;text-decoration:underline dotted #2b5ea7 2px;text-underline-offset:3px;cursor:pointer;border-radius:3px;padding:0 1px}
+a.term-link:hover,a.term-link:focus-visible{background:#dfeafb;outline:2px solid #2b5ea7;outline-offset:1px}
+@media(prefers-color-scheme:dark){a.term-link{color:#8fc1ff;text-decoration-color:#8fc1ff}a.term-link:hover,a.term-link:focus-visible{background:#1d3355;outline-color:#8fc1ff}}
+details.path,.term{scroll-margin-top:112px}
+@media(max-width:620px){details.path,.term{scroll-margin-top:196px}}
+@keyframes flashRing{0%{box-shadow:0 0 0 4px var(--amber)}100%{box-shadow:0 0 0 0 rgba(217,147,13,0)}}
+.flash{animation:flashRing 1.2s ease-out 2;border-color:var(--amber)!important}
+details.path.flash summary{background:#fdeecb;color:#16233b}
+@media(prefers-reduced-motion:reduce){.flash{animation:none;outline:3px solid var(--amber)}html{scroll-behavior:auto}}
+.link-hint{background:var(--soft);border:1px dashed var(--blue);border-radius:10px;padding:9px 13px;font-size:14px;margin:10px 0}
+/* 侧边栏导航 */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:232px;z-index:50;background:var(--navy);color:#d7e1ef;padding:26px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;overscroll-behavior:contain}
+.sidebar .sb-title{font-family:"Noto Serif SC",serif;font-weight:900;font-size:20px;line-height:1.35;color:#fff;margin:0 6px 4px}
+.sidebar .sb-sub{font-size:12.5px;color:#93a7c4;margin:0 6px 18px}
+.sidebar nav{position:static;background:none;border:0;box-shadow:none}
+.sidebar nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;margin:2px 0;border-radius:10px;color:#c6d3e6;text-decoration:none;font-weight:700;font-size:15.5px;background:none;white-space:normal}
+.sidebar nav a .no{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.10);color:#ffb59f;font-size:12.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.sidebar nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.sidebar nav a.on{background:var(--red);color:#fff}
+.sidebar nav a.on .no{background:rgba(255,255,255,.22);color:#fff}
+.sidebar .sb-foot{margin:20px 6px 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:#93a7c4;line-height:1.6}
+.topbar{display:none}
+.sb-backdrop{display:none}
+section{scroll-margin-top:18px}
+details.path,.term{scroll-margin-top:18px}
+@media(min-width:1024px){body{padding-left:232px}}
+@media(max-width:1023px){
+  .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.05);padding:8px 14px}
+  .topbar button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:900;border-radius:999px;padding:8px 16px;cursor:pointer}
+  .topbar .tb-title{font-family:"Noto Serif SC",serif;font-weight:900;font-size:16px}
+  .sidebar{display:none;box-shadow:0 0 40px rgba(0,0,0,.35);width:min(300px,86vw)}
+  body.sb-open .sidebar{display:block;animation:sbIn .25s ease}
+  @keyframes sbIn{from{transform:translateX(-105%)}to{transform:none}}
+  .sb-backdrop{display:block;position:fixed;inset:0;z-index:45;background:rgba(8,14,26,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+  body.sb-open .sb-backdrop{opacity:1;pointer-events:auto}
+  section{scroll-margin-top:72px}
+  details.path,.term{scroll-margin-top:72px}
+}
+@media(prefers-reduced-motion:reduce){.sidebar,.sb-backdrop{transition:none;animation:none}}
+#returnBtn{position:fixed;right:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;display:none;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:900;padding:12px 18px;box-shadow:0 10px 26px rgba(0,0,0,.28);cursor:pointer}
+#returnBtn.show{display:inline-flex}
+#returnBtn:hover,#returnBtn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(max-width:620px){#returnBtn{right:12px;padding:11px 15px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button type="button" id="sbToggle" aria-expanded="false" aria-controls="sidebar">☰ 目录</button>
+  <span class="tb-title">各地区高考政策</span>
+</div>
+<aside class="sidebar" id="sidebar" aria-label="页面目录">
+  <p class="sb-title">各地区高考政策</p>
+  <p class="sb-sub">一个孩子有多少条路进大学 · 点目录跳到对应板块</p>
+  <nav>
+    <a href="#start"><span class="no">1</span>我啥都不知道</a>
+    <a href="#paths"><span class="no">2</span>每条路讲透</a>
+    <a href="#examples"><span class="no">3</span>志愿举例</a>
+    <a href="#lists"><span class="no">4</span>高校名单列全</a>
+    <a href="#dict"><span class="no">5</span>名词词典</a>
+    <a href="#provinces"><span class="no">6</span>31 省查询</a>
+    <a href="#shandong"><span class="no">7</span>山东细看</a>
+    <a href="#compare"><span class="no">8</span>模式对比</a>
+    <a href="#spring"><span class="no">9</span>春考辨析</a>
+    <a href="#timeline"><span class="no">10</span>三年时间线</a>
+    <a href="#choose"><span class="no">11</span>我家适合哪条</a>
+  </nav>
+  <p class="sb-foot">本页是政策整理参考，不是官方发布。报名、考试、录取以阳光高考平台和本省教育招生考试院当年文件为准。</p>
+</aside>
+<div class="sb-backdrop" id="sbBackdrop"></div>
+<header class="hero"><div class="wrap">
+  <div class="kicker">31 个省（自治区、直辖市）· 升学途径全解</div>
+  <h1>一个孩子，到底有多少条路进大学？</h1>
+  <p>如果你除了上课学习，什么升学名词都没听过，就从这页第一行慢慢看。每个名称都用大白话讲：这是什么、谁能报、怎么报名考试、要准备什么材料、要不要提前几年准备、大概要花多少钱、有什么坑。不用先懂任何术语。</p>
+  <div class="stats">
+    <div class="stat"><b>29 省</b><span>2026 年已实行新高考</span></div>
+    <div class="stat"><b>6 省</b><span>「3+3」自由选科</span></div>
+    <div class="stat"><b>23 省</b><span>已落地「3+1+2」</span></div>
+    <div class="stat"><b>2 省</b><span>新疆、西藏 2027 年首考新高考</span></div>
+  </div>
+</div></header>
+
+
+
+<main class="wrap">
+  <div class="alert" style="border:2px solid var(--red);font-size:16px"><strong>先说清这页的性质：本页是政策整理参考，不是官方发布。</strong>内容已于 2026 年 12 月 16 日逐条对照教育部阳光高考平台、各省教育招生考试院文件和高校招生简章核对；核不准的说法已删掉或标注「以当年公告为准」。高考政策每年都会调整，<strong>报名、考试、录取一律以教育部阳光高考平台和本省教育招生考试院当年文件为准</strong>，不要只凭本页做决定。文中名单和数字都标注了年份，过期名单不能照搬报名。</div>
+  <div class="alert"><strong>先纠正一个常见说法：</strong>截至 2026 年高考，并非 31 省全部新高考。29 省已分五批落地；新疆、西藏 2026 年仍是传统文理分科，2024 年启动改革、<strong>2027 年首届新高考（3+1+2）</strong>。本站按 2026 年现行框架整理，2027 年起新疆、西藏切换。</div>
+
+  
+  <section id="start">
+    <h2>先看这里：我什么都不知道，从哪开始？</h2>
+    <p class="lead">先记住三句话。第一，绝大多数孩子走的是每年6月的普通高考，也就是大家常说的夏季高考。第二，高考不是只有本科：考不上本科，还有专科（也叫高职）可以读，以后还能专升本。第三，很多特殊计划不是有钱、有关系才能报，而是要提前知道报名时间；错过时间，成绩再好也报不了。</p>
+    <div class="beginner">
+      <h3>先分清你现在是哪一种学生</h3>
+      <p class="link-hint">小提示：正文里带蓝色下划线的名词，每次出现都能点。点一下，就跳到它自己的详细解释，并自动展开；看完点右下角「← 返回刚才位置」，就能回到刚才读的地方。</p>
+      <ul>
+        <li><strong>普通高中（普高）学生：</strong>在普通高中读书，主要走6月普通高考；也可以考虑综合评价、强基、艺体、专项、提前批、高职单招保底等。</li>
+        <li><strong>中等职业学校（中职）学生：</strong>包括职业高中（职高）、中等专业学校（中专）、技工学校（技校）。主要走本省的职教高考、春季高考、对口升学、技能高考或3+证书等，名字各省不同，但都是中职生升本科、专科的路。</li>
+        <li><strong>已经毕业或工作的人：</strong>可以看成人高考、自学考试（自考）、开放大学；能不能再参加普通高考，要看本省报名条件。</li>
+      </ul>
+      <div class="checklist"><strong>家里没人懂高考，先做这四件事，不花钱：</strong>①收藏本省“教育考试院”官网，这是全省高考报名的官方机构，所有正式通知以它为准；②问班主任：本省高考报名在几月、选科在什么时候定；③把身份证、户口本放在固定地方，报名和考试都要用；④任何收费几千上万元的“保录取、内部名额、改志愿包上”先不要信，先打电话问学校或考试院。</div>
+      <h3>高中三年，每学期只做这几件事</h3>
+      <div class="sem">
+        <div class="step"><b>高一上学期</b><h3>先适应，别急着定终身</h3><p>了解学校是普高还是中职；普高生先知道以后要选科，中职生先选好专业大类。农村户籍、少数民族、家庭困难的，把户口和学籍情况告诉班主任，问有没有专项或资助资格。</p></div>
+        <div class="step"><b>高一下学期</b><h3>开始想选科和特长</h3><p>普高生看自己物理、历史哪边更强，想学医、工科、计算机通常离不开物理和化学。想走美术、音乐、体育、飞行员的，这时就要确认是否真有基础和身体条件。</p></div>
+        <div class="step"><b>高二上学期</b><h3>选科基本定下来</h3><p>完成学校安排的选科；参加学业水平合格性考试（简称合格考，就是先证明这门课学过、达到基本要求）。艺体生确认统考类别，中职生确认职教高考专业类别。</p></div>
+        <div class="step"><b>高二下学期</b><h3>查特殊计划要不要提前报名</h3><p>强基、综合评价、少年班、招飞、体育单招、保送等都有自己的报名时间。先看本页对应条目，再查目标学校当年招生简章（就是学校公布的报名说明书）。</p></div>
+        <div class="step"><b>高三上学期</b><h3>高考报名最重要</h3><p>按学校通知完成高考报名、缴费、拍照、体检和资格审核。艺考统考、招飞初检、上海春考、部分高职单招也在这一阶段陆续开始，错过报名等于放弃。</p></div>
+        <div class="step"><b>高三下学期</b><h3>考试、填志愿、等录取</h3><p>春季有高职单招、职教高考、强基和综合评价报名；6月普通高考；出分后填志愿。志愿就是你按顺序告诉国家：我想先去哪所学校、学什么专业。一定要留保底志愿。</p></div>
+      </div>
+      <p class="note">钱不够怎么办：普通高考报名费通常是几十元到一百多元，各省不同。考上大学后有国家助学贷款（先借钱交学费、毕业后慢慢还）、助学金（给家庭困难学生，不用还）、奖学金和“绿色通道”（先入学、后补交费手续）。不要因为家里暂时拿不出学费就放弃报名，先问班主任和录取学校。</p>
+    </div>
+  </section>
+
+  <section id="paths">
+    <h2>一、每条升学路，逐条讲透</h2>
+    <p class="lead">点开每一条，都按同一个顺序讲：①这是什么 ②谁能报 ③如何招生（报名、考试、录取、志愿）④考生需要准备啥 ⑤适合谁、不适合谁 ⑥常见坑。条目上方还标了要不要提前准备、大概要花多少钱。时间写的是通常月份，每年以本省教育考试院和学校当年公告为准。</p>
+    <div id="pathList"></div>
+  </section>
+
+    <section id="examples">
+    <h2>志愿填报到底怎么录？用假考生小明举例</h2>
+    <p class="lead">下面所有分数、位次、学校名额都是为了讲清规则编的例子，不是真实分数线。真实填报看本省考试院公布的招生计划和往年录取位次。</p>
+    <div class="grid">
+      <div class="card"><span class="tag red">山东 · 专业（类）+学校 · 96个志愿</span><h3>小明的96个志愿长什么样</h3>
+      <p>山东一个志愿就是一个专业加一所学校，没有专业调剂。假定小明考了580分、全省位次约3万名，他前10个志愿这样排：</p>
+      <ol>
+        <li>山东大学-计算机类</li><li>山东大学-临床医学</li><li>中国海洋大学-计算机类</li><li>中国海洋大学-电子信息类</li><li>山东师范大学-计算机类</li><li>青岛大学-计算机类</li><li>济南大学-计算机类</li><li>山东科技大学-计算机类</li><li>青岛科技大学-自动化类</li><li>烟台大学-计算机类</li>
+      </ol>
+      <p>后面还有86个，依次往下排。投档时，系统按全省分数从高到低处理每个考生；轮到小明时，从第1个志愿往下查：第1个满了查第2个，第2个满了查第3个……查到哪个还有空位，就把小明录到哪个，录了就停，后面的志愿不再看。假定前6个都满了、第7个济南大学-计算机类还有空位，小明就被济南大学计算机类录取。</p>
+      <p><strong>和老办法对比：</strong>老办法是先报学校、再填专业、勾服从调剂。报了某大学想学计算机，计算机满了，可能被调剂到学校里没招满的冷门专业，比如材料、矿业，自己不喜欢也得去，不服从就退档。山东新办法不会这样：你填什么专业就录什么专业，绝不会把你塞进没填的专业。代价是96个志愿必须自己排好，排不好会滑档。</p></div>
+      <div class="card"><span class="tag blue">其他多数省 · 院校专业组 + 平行志愿</span><h3>小红的志愿长什么样</h3>
+      <p>假定小红在河北以外的院校专业组省份考了560分。她填的志愿是学校加专业组，组里再填专业：</p>
+      <ol>
+        <li>甲大学-物理化学组：计算机、电子信息、自动化，服从调剂</li>
+        <li>乙大学-物理化学组：计算机、软件工程，不服从调剂</li>
+        <li>丙大学-不限选科组：汉语言文学、新闻学，服从调剂</li>
+      </ol>
+      <p>系统先看甲大学组：组里还有名额就把小红档案投给甲大学，学校再按分数给她分专业。计算机满了、电子信息还有，她就去电子信息；三个专业都满了但她勾了服从调剂，学校可能把她调到组里其他专业，比如材料类；如果她没勾服从调剂，就会被退档。退档后本批次一般只能等征集志愿，所以勾不勾服从调剂要想清：勾了可能去不喜欢的专业，不勾可能没学上。</p></div>
+      <div class="card"><span class="tag amber">滑档、退档、征集志愿</span><h3>小刚为什么没学上</h3>
+      <p><strong>滑档例子：</strong>小刚考了520分，96个志愿全填了往年要560分以上的学校专业，一个都没够着，全部落空，这叫滑档，只能等专科批次或征集志愿。</p>
+      <p><strong>退档例子：</strong>小刚被一所大学提档，但他填的专业都满了、又没勾服从调剂，学校把档案退回来，这叫退档。退档后不能再回到前面志愿，只能等征集志愿。</p>
+      <p><strong>征集志愿例子：</strong>本科批录完后，考试院公布还有学校没招满，比如某本科院校护理专业剩3个名额。小刚没被录取、分数够征集线，就可以在规定几小时内再填一次志愿抢这3个名额。征集志愿时间很短，要盯紧考试院网站。</p></div>
+      <div class="card"><span class="tag teal">冲稳保</span><h3>96个志愿怎么排梯度</h3>
+      <p>还以山东小明580分、位次3万名为例：</p>
+      <ul>
+        <li><strong>前30个冲：</strong>填往年位次2万到3万名的专业，够不着也不亏，够着了赚。</li>
+        <li><strong>中间40个稳：</strong>填往年位次3万到4万名的专业，这是最可能录取的一段。</li>
+        <li><strong>最后26个保：</strong>填往年位次4万5千名以后的专业，保证有学上，最后几个要填自己真愿意去的学校和专业。</li>
+      </ul>
+      <p>院校专业组省份志愿少一些，道理一样：前面冲、中间稳、最后保，最后一个志愿必须是自己能接受、分数稳够的。</p></div>
+      <div class="card"><span class="tag">等级赋分</span><h3>化学72分为什么变85分</h3>
+      <p>假定小明化学卷面考72分，看着不高，但今年化学题难，全省选化学的人里他排在前15%。赋分就是按排名换算：排名越靠前，赋分越高。他的72分可能赋成85分计入总分。反过来，选了简单科目卷面90分但排名靠后，赋分可能只有80分。所以选科不要只挑容易的，要选自己排名靠前的。</p></div>
+      <div class="card"><span class="tag">一段线和位次</span><h3>过线不等于录取</h3>
+      <p>假定山东一段线443分，小明450分，只过线7分。他有资格填本科志愿，但好学校专业往年都要550分以上，他填了也录不上，只能填往年录取位次接近自己位次的学校。填志愿时先查自己的位次，再查目标专业往年录取的最低位次，位次接近才有希望，只看分数会被每年题难易误导。</p></div>
+    </div>
+  </section>
+
+  <section id="lists">
+    <h2>高校名单列全（不许用“等”糊弄）</h2>
+    <p class="lead">名单每年可能增减，下面注明年份和来源。正式报考以当年省教育考试院公告和学校招生简章为准；名单里有学校，也不代表它今年在你省投放计划。</p>
+    <div class="grid">
+      <div class="card"><span class="tag red">2026年 · 强基计划39所全名单</span><h3>强基计划试点高校</h3><p>北京大学、中国人民大学、清华大学、北京航空航天大学、北京理工大学、中国农业大学、北京师范大学、中央民族大学、南开大学、天津大学、大连理工大学、东北大学、吉林大学、哈尔滨工业大学、复旦大学、同济大学、上海交通大学、华东师范大学、南京大学、东南大学、浙江大学、中国科学技术大学、厦门大学、山东大学、中国海洋大学、武汉大学、华中科技大学、湖南大学、中南大学、中山大学、华南理工大学、四川大学、重庆大学、电子科技大学、西安交通大学、西北工业大学、西北农林科技大学、兰州大学、国防科技大学。共39所。</p><p>来源：教育部强基计划试点名单（2026年仍为39所）；山东省教育招生考试院《普通高校招生考试政策百问百答（2026版）》第53问亦全文列出。每年4月在阳光高考平台看各校简章。</p></div>
+      <div class="card"><span class="tag teal">2026年 · 山东综合评价</span><h3>山东省内试点10所</h3><p>山东大学、中国海洋大学、中国石油大学（华东）、哈尔滨工业大学（威海）、青岛大学、山东师范大学、山东科技大学、青岛科技大学、山东财经大学、华南理工大学。共10所。</p><p>来源：山东省教育厅鲁教学函〔2026〕13号、《山东省普通高校招生考试政策百问百答（2026版）》第45问。注意华南理工大学校本部在广州，但列入山东试点名单。</p><h3>省外高校在山东开展综合评价招生</h3><p>另有一类是省外高校面向山东考生开展综合评价招生。2026年在山东招生的省外高校为9所：中国科学院大学、北京外国语大学、南方科技大学、上海科技大学、上海纽约大学、昆山杜克大学、深圳北理莫斯科大学、香港中文大学（深圳）、西湖大学（2026年新增；浙江大学2026年起退出山东综合评价招生）。这类名单逐年变化、没有省级统一文件汇总，报考前必须逐校查当年简章是否在山东招生，不能按旧名单报名。</p></div>
+      <div class="card"><span class="tag blue">2026年 · 江苏综合评价24所</span><h3>江苏A类12所、B类12所</h3><p><strong>A类：</strong>南京大学、东南大学、中国科学院大学、华南理工大学、北京外国语大学、上海科技大学、南方科技大学、上海纽约大学、昆山杜克大学、香港中文大学（深圳）、深圳北理莫斯科大学、西湖大学。</p><p><strong>B类：</strong>南京师范大学、南京信息工程大学、南京工业大学、南京邮电大学、南京医科大学、南京中医药大学、南京林业大学、江苏师范大学、南通大学、扬州大学、江苏大学、西交利物浦大学。</p><p>来源：江苏省教育厅《关于做好2026年普通高校综合评价招生改革试点工作的通知》。名单每年以江苏省教育厅、省教育考试院当年通知为准。</p></div>
+      <div class="card"><span class="tag amber">2026年 · 上海综合评价批次11所</span><h3>上海综合评价批次试点院校</h3><p>复旦大学、上海交通大学、同济大学、华东师范大学、华东理工大学、东华大学、上海财经大学、上海外国语大学、上海大学、上海中医药大学、浙江大学。共11所，个别学校含医学院单独列计划。</p><p>注意区分：北京外国语大学、华南理工大学、上海科技大学、南方科技大学、上海纽约大学、昆山杜克大学、深圳北理莫斯科大学、香港中文大学（深圳）等高校的综合评价招生不在上海综合评价批次内，是否面向上海考生招生逐校查当年简章。每年以上海市教育考试院当年公布的综合评价批次院校名单为准。</p></div>
+      <div class="card"><span class="tag">浙江三位一体</span><h3>高水平大学加省属高校</h3><p><strong>高水平大学（2026年在浙江开展三位一体，共6所）：</strong>复旦大学、上海交通大学、浙江大学、中国科学院大学、西湖大学、宁波东方理工大学（2026年首次加入）。</p><p><strong>省内地方属高校（2026年32所）：</strong>浙江工业大学、浙江师范大学、宁波大学、杭州电子科技大学、浙江工商大学、浙江理工大学、温州医科大学、浙江海洋大学、浙江农林大学、浙江中医药大学、中国计量大学、浙江万里学院、浙江科技大学、浙江财经大学、嘉兴大学、浙大城市学院、浙大宁波理工学院、杭州师范大学、湖州师范大学、绍兴大学、温州大学、浙江外国语学院、浙江水利水电学院、浙江警察学院、杭州医学院、丽水学院、嘉兴南湖学院、温州肯恩大学、宁波诺丁汉大学、浙江越秀外国语学院、宁波财经学院、温州商学院。</p><p>来源：浙江省教育考试院《关于做好2026年三位一体综合评价招生工作的通知》及《2026年浙江省普通高校招生工作实施方案》。每年3月看省教育考试院当年通知。</p></div>
+      <div class="card"><span class="tag">2026年 · 广东综合评价12所</span><h3>广东考生可报高校</h3><p>北京外国语大学、浙江大学、中山大学、华南理工大学、南方科技大学、西湖大学、西交利物浦大学、北师香港浸会大学、上海纽约大学、昆山杜克大学、香港中文大学（深圳）、深圳北理莫斯科大学。共12所。</p><p>来源：广东省教育考试院2026年综合评价招生录取名单公示。每年以广东省教育考试院和各校当年简章为准。</p></div>
+      <div class="card"><span class="tag red">国家公费师范生6所</span><h3>教育部直属师范大学全名单</h3><p>北京师范大学、华东师范大学、东北师范大学、华中师范大学、陕西师范大学、西南大学。共6所，国家公费师范生（2024年起实行本科4年加教育硕士2年本研衔接公费教育，国办发〔2024〕27号）和国家优师专项都由这6所承担；地方公费师范生、地方优师由各省确定的省属师范院校承担，名单看本省当年招生计划。</p></div>
+      <div class="card"><span class="tag teal">港澳高校21所</span><h3>可面向内地招本科生的港澳高校</h3><p><strong>香港15所：</strong>香港大学、香港中文大学、香港科技大学、香港城市大学、香港理工大学、香港浸会大学、岭南大学、香港教育大学、香港树仁大学、香港都会大学、香港演艺学院、香港珠海学院、香港恒生大学、东华学院、香港高等教育科技学院。</p><p><strong>澳门6所：</strong>澳门大学、澳门理工大学、澳门科技大学、澳门旅游大学、澳门镜湖护理学院、澳门城市大学。</p><p>来源：教育部阳光高考《2026年港澳高校内地招生报考指南》。统招只有香港中文大学（本科提前批）和香港珠海学院（普通类本科批）2所；香港城市大学2026年起退出统招、改为独立招生。其余均为独立招生，逐校看当年简章。</p></div>
+      <div class="card"><span class="tag blue">少年班3所</span><h3>仍在招少年班的高校</h3><p>中国科学技术大学、西安交通大学、东南大学。共3所。清华数学英才班、北京大学物理卓越计划属于英才类选拔，不叫少年班，分别看各校简章。</p></div>
+      <div class="card"><span class="tag red">2026年 · 北京双培 / 外培 / 农村专项</span><h3>本科提前批普通类B段市属院校12所列全</h3>
+      <p><strong>2026年在B段招生的北京市属院校共12所：</strong>首都体育学院、北京工业大学、首都师范大学、北京第二外国语学院、首都经济贸易大学、北方工业大学、北京工商大学、北京信息科技大学、北京印刷学院、北京建筑大学、北京农学院、北京物资学院。其中北京工业大学、北京第二外国语学院2026年B段为农村专项计划，其余院校含双培计划（首都师范大学还含农村专项、乡村教师支持计划）。</p>
+      <p><strong>双培合作的在京中央高校（2026年招生计划口径，按市属校列）：</strong>首都体育学院—北京中医药大学；首都师范大学—北京师范大学（珠海校区）、北京大学、北京化工大学；首都经济贸易大学—对外经济贸易大学、中国传媒大学、中央财经大学；北方工业大学—北京科技大学、华北电力大学、北京航空航天大学、北京理工大学、中国传媒大学；北京工商大学—中央财经大学、对外经济贸易大学；北京信息科技大学—北京理工大学、北京航空航天大学、北京邮电大学，其张家口校区—华北电力大学；北京印刷学院—中国传媒大学、中央财经大学；北京建筑大学—清华大学、北京大学、中国政法大学、北京理工大学、北京航空航天大学；北京农学院—北京林业大学、中国农业大学；北京物资学院—北京交通大学。</p>
+      <p><strong>外培注意：</strong>2026年北京市属院校未安排外培计划招生，B段只有双培计划、农村专项计划（首都师范大学另有乡村教师支持计划）。外培是否恢复、恢复后与哪些境外高校合作，以当年招生计划为准，不要按旧年份名单填报。</p>
+      <p>逐专业对接哪所合作校、各区计划数，以北京教育考试院当年《北京市普通高等学校招生专业目录》标注为准（每年6月随招生计划发布）：<a href="https://bjksb.bjeea.cn/uploads/soft/260526/1902期2版.pdf" target="_blank" rel="noopener">《北京市2026年普通高校招生工作规定》（北京考试报，2026年5月12日）</a>；未找到2026年专业目录直达页：依据《北京市2026年普通高等学校招生工作规定》（北京考试报2026年5月12日发布），《北京市2026年普通高等学校招生专业目录》由市高招办统一向社会公布，考生在本科志愿填报（2026年6月27日至7月1日）前登录<a href="https://www.bjeea.cn" target="_blank" rel="noopener">北京教育考试院官网</a>查阅。</p></div>
+      <div class="card"><span class="tag teal">保送生 · 外国语中学16所列全</span><h3>具有推荐保送生资格的外国语中学</h3>
+      <p>天津外国语学校、石家庄外国语学校、太原外国语学校、长春外国语学校、上海外国语大学附中（含浦东、浦西校区）、南京外国语学校、杭州外国语学校、厦门外国语学校、南昌外国语学校、济南外国语学校、郑州外国语学校、武汉外国语学校、广州市实验外语学校（原广外附设外语学校）、深圳外国语学校、重庆外国语学校、成都外国语学校。共16所。</p>
+      <p>来源：学信网帮助中心《哪些外国语中学具有推荐保送生的资格？》（2026年1月12日更新）：<a href="https://kl.chsi.com.cn/wap/help/ckjjfa.action?id=w8ei34mozarqmm00" target="_blank" rel="noopener">点开看原文</a>。不在这16所就读的学生，没有外国语中学保送资格；保送生四类资格以教育部2026年特殊类型招生通知（教学厅〔2025〕7号，2025年10月17日印发）为准。</p></div>
+      <div class="card"><span class="tag blue">2026年 · 高校专项计划95所列全</span><h3>教育部直属72所 + 其他高校23所</h3>
+      <p><strong>教育部直属高校72所：</strong>北京大学、清华大学、中国人民大学、北京交通大学、北京科技大学、北京化工大学、北京邮电大学、中国农业大学、中国政法大学、华北电力大学、北京林业大学、北京中医药大学、北京师范大学、北京外国语大学、北京语言大学、中国传媒大学、中央财经大学、对外经济贸易大学、中国矿业大学（北京）、中国石油大学（北京）、中国地质大学（北京）、南开大学、天津大学、复旦大学、同济大学、上海交通大学、华东理工大学、东华大学、华东师范大学、上海外国语大学、上海财经大学、南京大学、东南大学、中国矿业大学、河海大学、江南大学、南京农业大学、中国药科大学、浙江大学、合肥工业大学、厦门大学、山东大学、中国海洋大学、中国石油大学（华东）、大连理工大学、东北大学、吉林大学、东北师范大学、东北林业大学、武汉大学、华中科技大学、中国地质大学（武汉）、武汉理工大学、华中农业大学、华中师范大学、中南财经政法大学、湖南大学、中南大学、中山大学、华南理工大学、重庆大学、西南大学、四川大学、西南交通大学、电子科技大学、西南财经大学、西安交通大学、西安电子科技大学、长安大学、西北农林科技大学、陕西师范大学、兰州大学。</p>
+      <p><strong>其他高校23所：</strong>北京航空航天大学、北京理工大学、哈尔滨工业大学、哈尔滨工程大学、南京航空航天大学、南京理工大学、西北工业大学、大连海事大学、中国科学技术大学、北京工业大学、黑龙江大学、上海大学、苏州大学、南京师范大学、福州大学、郑州大学、湖南师范大学、广西大学、西南政法大学、四川农业大学、贵州大学、云南大学、西北大学。</p>
+      <p>2026年高校专项招生高校和招生省份不变（四川省2026年专项计划工作通知，2026年4月15日）。名单里有学校，不等于它今年在你省投放计划；分省分专业计划以本省教育招生考试院当年公布为准。查当年文件示例：<a href="https://www.sczk.com.cn/News/7c5f41d918ea43da8c607c6fe6fbbb46.html" target="_blank" rel="noopener">四川省2026年重点高校招生专项计划工作通知（含实施区域附件）</a>。</p></div>
+      <div class="card"><span class="tag amber">国家 / 地方专项 · 地方定向：名单按省查</span><h3>没有全国统一名单，给官方直达入口</h3>
+      <p><strong>国家专项计划：</strong>招生学校为中央部门所属高校和各省所属重点高校，按省投放计划、按县划实施区域，全国没有一张统一名单。查法：本省教育招生考试院当年专项计划通知（看实施区域县名单）+ 当年招生计划（看哪些学校在本省投放）。示例：<a href="https://www.sczk.com.cn/News/7c5f41d918ea43da8c607c6fe6fbbb46.html" target="_blank" rel="noopener">四川2026年通知（2026年4月15日，附件列68个实施区域县）</a>、<a href="https://zsksy.guizhou.gov.cn/gzgkwbh/cjwt/202606/t20260626_90562128.html" target="_blank" rel="noopener">贵州省招生考试院专项计划问答（2026年6月26日）</a>。</p>
+      <p><strong>地方专项计划：</strong>招生学校为本省省属重点高校，各省名单不同，只能查本省当年通知和招生计划，不要看外省名单。入口同上，先在本页31省里点本省考试院官网，再搜「地方专项」当年通知。</p>
+      <p><strong>地方公费师范生、地方优师、免费医学生、公费农科生：</strong>培养院校由各省逐年公布，同样没有全国统一名单。示例（2026年）：江西省免费医学生培养院校3所列全——江西中医药大学（中医学）、赣南医科大学（临床医学）、南昌医学院（中西医临床医学），见<a href="https://hc.jiangxi.gov.cn/jxswsjkwyh/klzp119/pc/content/content_2077320260523565056.html" target="_blank" rel="noopener">江西省卫生健康委员会2026年公告</a>；本省考生查本省卫生健康委、教育厅和考试院当年文件。国家公费师范生、国家优师的6所部属师范大学已在上方卡片列全。</p></div>
+
+    </div>
+  </section>
+
+  <section id="provinces">
+    <h2>二、31 省逐个查</h2>
+    <p class="lead">搜省名，或按选科模式、地区筛选。点任意省份，看它的选科、赋分、志愿填法、春考/职教叫法、单招与特色通道。志愿个数为2026年普通类本科批口径，每年以本省教育招生考试院当年文件为准。</p>
+    <div class="toolbar">
+      <div class="row"><input type="search" id="q" placeholder="搜索：山东 / 春季高考 / 三位一体 / 技能高考…" aria-label="搜索省份"></div>
+      <div class="chips" id="modeChips">
+        <button class="chip on" data-m="all">全部模式</button>
+        <button class="chip" data-m="3+3">3+3（6省）</button>
+        <button class="chip" data-m="3+1+2">3+1+2（23省已落地）</button>
+        <button class="chip" data-m="传统">传统文理（2省）</button>
+      </div>
+      <div class="chips" id="regionChips">
+        <button class="chip on" data-r="all">全部地区</button>
+        <button class="chip" data-r="华北">华北</button><button class="chip" data-r="东北">东北</button>
+        <button class="chip" data-r="华东">华东</button><button class="chip" data-r="华中">华中</button>
+        <button class="chip" data-r="华南">华南</button><button class="chip" data-r="西南">西南</button>
+        <button class="chip" data-r="西北">西北</button>
+      </div>
+      <p id="count" style="color:var(--muted);margin:12px 0 0"></p>
+    </div>
+    <div class="provgrid" id="provGrid"></div>
+  </section>
+
+  <section id="shandong">
+    <h2>三、山东细看（本地家庭最相关）</h2>
+    <div class="spot">
+      <h3>山东：夏季高考 + 春季高考，两条赛道分工明确</h3>
+      <div class="cols">
+        <div>
+          <p><span class="tag red">夏季高考 · 普通类</span></p>
+          <ul>
+            <li><strong>3+3：</strong>语数外各 150 分 + 从物理、化学、生物、政治、历史、地理 6 科任选 3 科，选考科目等级赋分（每科 100 分），总分 750。</li>
+            <li><strong>志愿：</strong>「专业（类）+学校」为一个志愿，常规批可填 96 个，没有专业调剂——填什么专业就录什么专业，代价是要把 96 个志愿排扎实。</li>
+            <li><strong>综合评价：</strong>2026年山东省本科综合评价试点10所为山东大学、中国海洋大学、中国石油大学（华东）、哈尔滨工业大学（威海）、青岛大学、山东师范大学、山东科技大学、青岛科技大学、山东财经大学、华南理工大学，高考成绩与校测综合打分，适合成绩不错、综合素质强的孩子冲一冲；须提前报名、参加校测。</li>
+            <li><strong>提前批定向：</strong>公费师范生、免费医学生、公费农科生，免学费或有补助，毕业后按协议到基层服务年限，签约前把服务地和年限看清。</li>
+          </ul>
+        </div>
+        <div>
+          <p><span class="tag teal">春季高考 · 职教赛道</span></p>
+          <ul>
+            <li><strong>对象：</strong>中等职业教育应届毕业生和社会人员；<strong>普通高中应届毕业生不能报春季高考</strong>——这是山东最容易误解的一条。</li>
+            <li><strong>考试：</strong>总分 750。「知识」520 分（语文 120、数学 120、英语 80、专业知识 200）全省统考，一般在 5 月；「技能」230 分由主考院校组织、提前测试。</li>
+            <li><strong>30 个专业类别列全（2026年）：</strong>现代农艺、烹饪、畜牧养殖、建筑、机械制造、设备维修、机电技术、自动控制、电气技术、电子技术、化工与环境、服装、车辆维修、运输、数字媒体、网络技术、软件与应用技术、医学技术、药学、护理、财税、市场营销、电子商务、国际商务、物流管理、酒店管理、旅游管理、公共服务与管理、学前教育、艺术设计。报名时选定一类，类别基本等于专业方向，选错整年错位。</li>
+            <li><strong>出路：</strong>本科、专科都有计划，省内院校为主；技能拔尖人才还有专门录取办法。</li>
+            <li><strong>普高保底：</strong>高职（专科）单独招生面向中职生、综合评价招生面向普高应届生，高考前提前锁定专科；被录取后不再参加夏季高考录取，想冲本科的别轻易确认。</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">一句话：山东普高孩子的主路是夏季高考，综合评价和提前批定向是加分项，高职综评是保底；春季高考是给中职孩子的本科通道，不是普高孩子的「第二次高考」。</p>
+    </div>
+  </section>
+
+  <section id="compare">
+    <h2>四、三种考试模式、两种志愿填法</h2>
+    <p class="lead">先分清考试模式，再分清志愿单位——这是看懂任何一省政策的两个开关。下表为2026年口径，新疆、西藏2027年首考新高考后按新规则。</p>
+    <table>
+      <thead><tr><th>项目</th><th>3+3（6 省）</th><th>3+1+2（23 省已落地）</th><th>传统文理（新疆、西藏至 2026）</th></tr></thead>
+      <tbody>
+        <tr><td data-l="项目"><strong>省份</strong></td><td data-l="3+3">上海、浙江、北京、天津、山东、海南</td><td data-l="3+1+2">其余已落地省份；新疆、西藏 2027 年加入后共 25 省</td><td data-l="传统">新疆、西藏</td></tr>
+        <tr><td data-l="项目"><strong>科目</strong></td><td data-l="3+3">语数外 + 6 科（浙江 7 科含技术）任选 3 科</td><td data-l="3+1+2">语数外 + 物理/历史必选其一 + 化学生物政治地理选 2 科</td><td data-l="传统">语数外 + 文综（政史地）或理综（物化生）</td></tr>
+        <tr><td data-l="项目"><strong>计分</strong></td><td data-l="3+3">选考 3 科等级赋分；上海总分 660、海南转换分总分 900，其余 750</td><td data-l="3+1+2">物理/历史原始分，再选 2 科等级赋分，总分 750</td><td data-l="传统">原始分相加，总分 750</td></tr>
+        <tr><td data-l="项目"><strong>分组录取</strong></td><td data-l="3+3">不分文理，按选科要求匹配专业</td><td data-l="3+1+2">分物理类、历史类两条线分别划线投档</td><td data-l="传统">分文科、理科两条线</td></tr>
+        <tr><td data-l="项目"><strong>选科要点</strong></td><td data-l="3+3">自由度最高，但理工医专业普遍要求物理+化学，纯文科组合可选专业明显变窄</td><td data-l="3+1+2">先定物理还是历史，再在再选科目里补化学等专业门槛科目</td><td data-l="传统">文理二选一，专业范围随科类划定</td></tr>
+      </tbody>
+    </table>
+    <div style="height:16px"></div>
+    <table>
+      <thead><tr><th>志愿填法</th><th>一个志愿是什么</th><th>调剂</th><th>采用省份</th></tr></thead>
+      <tbody>
+        <tr><td data-l="填法"><strong>院校专业组</strong></td><td data-l="单位">一所学校按选科要求拆成若干组，一组一个志愿，组内再填多个专业</td><td data-l="调剂">勾选服从可在组内调剂到未填专业</td><td data-l="省份">北京、上海、广东、江苏、四川等 21 省（本科批口径）</td></tr>
+        <tr><td data-l="填法"><strong>专业（类）+院校</strong></td><td data-l="单位">一个具体专业 + 一所学校就是一个志愿，可填 80–112 个</td><td data-l="调剂">无专业调剂，录即所填</td><td data-l="省份">浙江、山东、河北、辽宁、重庆、贵州、青海 7 省</td></tr>
+        <tr><td data-l="填法"><strong>混合</strong></td><td data-l="单位">本科批用院校专业组，提前批与艺体批用专业+院校</td><td data-l="调剂">按批次规则</td><td data-l="省份">河南（本科批 48 个专业组志愿）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="spring">
+    <h2>五、「春季高考」不是一回事</h2>
+    <p class="lead">全国没有统一的春季高考。同名不同命，跨省经验不能套用：</p>
+    <div class="grid">
+      <div class="card"><span class="tag red">上海春招</span><h3>普高生的本科提前场</h3><p>1 月考语数外（450 分）+ 院校自主测试，参与院校均为本科、专业为特色或应用型试点专业。被录取就锁定本科，不再参加夏季高考录取。</p></div>
+      <div class="card"><span class="tag teal">山东春考</span><h3>中职生的职教高考</h3><p>文化素质 + 专业知识 + 技能测试，总分 750，30 个专业类别，本科专科都有。普高应届生不能报。</p></div>
+      <div class="card"><span class="tag amber">天津分类考试</span><h3>中职、普高分开走</h3><p>俗称春考：面向中职毕业生设有本科批次，面向普高毕业生主要通向高职，两类分别报考、分别划线。</p></div>
+      <div class="card"><span class="tag blue">广东 3+证书</span><h3>中职生凭证书升学</h3><p>语数英 + 职业技能证书，面向中职生，可升本科也可升专科；普高生走的是「依学考录取」专科通道，别混。</p></div>
+      <div class="card"><span class="tag">江苏中职职教高考</span><h3>原「对口单招」升级版</h3><p>文化统考 + 专业技能，总分与科目组按专业大类设置；普高生对应的是高职提前招生（专科）。</p></div>
+      <div class="card"><span class="tag">其他多数省份</span><h3>对口升学 / 技能高考 / 单招</h3><p>湖北叫技能高考，福建、重庆、贵州叫高职分类考试，河北、河南、四川等多称对口升学 + 高职单招。名字不同，骨架都是「文化素质 + 职业技能」。</p></div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <h2>六、高中三年，关键节点别错过</h2>
+    <div class="timeline">
+      <div class="step"><b>高一</b><h3>选科定方向</h3><p>新高考省份高一至高二完成选科。先看目标专业大类的选科要求（理工医多要求物理+化学），再谈兴趣与分数。</p></div>
+      <div class="step"><b>高二</b><h3>学考与特长确认</h3><p>学业水平合格性考试陆续考完；艺体生确认统考类别与训练，竞赛生评估强基、保送资格是否够格。</p></div>
+      <div class="step"><b>高三秋冬</b><h3>报名与提前通道</h3><p>高考报名、艺考统考、体育单招报名、上海春考、各地高职单招/分类考试陆续启动，综合评价与三位一体开始报名。</p></div>
+      <div class="step"><b>高三春夏</b><h3>强基报名与高考</h3><p>4 月强基计划报名（限报一所）；6 月夏季高考；出分后强基校测、综合评价校测、志愿填报、提前批与普通批录取依次进行。</p></div>
+    </div>
+  </section>
+
+  <section id="choose" class="quiz">
+    <h2>七、我家孩子适合哪条？</h2>
+    <p class="lead">点一个最接近的情况，给你一条优先顺序（只是梳理，不是填报建议）。</p>
+    <div>
+      <button class="chip" data-q="top">普高，成绩靠前</button>
+      <button class="chip" data-q="mid">普高，成绩中游</button>
+      <button class="chip" data-q="low">普高，本科悬、想保底</button>
+      <button class="chip" data-q="voc">中职在读</button>
+      <button class="chip" data-q="art">有艺体特长</button>
+      <button class="chip" data-q="rural">农村 / 脱贫地区户籍</button>
+    </div>
+    <div id="quizOut">先选一个情况，这里会给出对应的通道顺序和注意事项。</div>
+  </section>
+
+  
+  <section id="dict">
+    <h2>名词词典：不懂的词在这里查</h2>
+    <p class="lead">输入任意名词，比如强基、综合评价、高职单招、双培、外培、赋分、滑档、调剂、一段线、政审，就能看到大白话解释和一个例子。</p>
+    <div class="dict-tools"><input type="search" id="dictQ" placeholder="搜索名词：强基 / 综合评价 / 高职单招 / 双培 / 外培 / 赋分…" aria-label="搜索名词"></div>
+    <p id="dictCount" style="color:var(--muted)"></p>
+    <div class="dictgrid" id="dictGrid"></div>
+  </section>
+
+  <footer>
+    <p><strong>口径说明：</strong>本页为政策整理参考、非官方发布，按 2026 年现行制度框架整理，2026 年 12 月 16 日逐条对照官方文件核对。招生计划、志愿个数、报名资格、加分与专项范围每年都会微调，正式报考一律以教育部阳光高考平台、本省教育招生考试院当年文件和招生院校章程为准；本页不替代志愿填报指导。文中举例分数、位次均为虚构示例。</p>
+    <p>官方入口：<a href="https://gaokao.chsi.com.cn/">教育部阳光高考平台</a> · <a href="https://www.moe.gov.cn/">教育部官网</a> · 各省教育招生考试院官网见31省详情页（域名已逐个核对）。</p>
+    <p>主要核对来源（2026年12月16日）：教育部《关于做好2026年重点高校招生专项计划工作的通知》（教学司〔2026〕4号）、《关于做好2026年普通高等学校部分特殊类型招生工作的通知》（教学厅〔2025〕7号）；强基39所为教育部试点名单；山东综合评价10所据山东省教育厅鲁教学函〔2026〕13号及《山东省普通高校招生考试政策百问百答（2026版）》；江苏综合评价24所据江苏省教育厅2026年综评试点通知；浙江三位一体据浙江省教育考试院2026年三位一体通知；广东综合评价12所据<a href="https://eea.gd.gov.cn/zwgk_zkgs/content/post_4935957.html">广东省教育考试院2026年公示</a>；上海综合评价批次11所、春招26所据上海市教育考试院2026年公布；港澳21所据阳光高考《2026年港澳高校内地招生报考指南》；新疆2027年新高考据新招委办〔2026〕9号，西藏据西藏自治区教育考试院2026年11月政策解读；体育单招据国家体育总局、教育部《2026年普通高等学校运动训练、武术与民族传统体育专业招生管理办法》；公费师范本研衔接据国办发〔2024〕27号，优师计划据教师〔2021〕4号。保送外国语中学16所据学信网帮助中心2026年1月12日更新；高校专项95所据四川省2026年专项计划工作通知（2026年4月15日，招生高校不变）；北京双培/农村专项12所市属院校及2026年无外培招生据2026年北京本科提前批普通类B段招生计划与《北京市2026年普通高校招生工作规定》（2026年5月12日）；北外综合评价2026年简章据首都之窗2026年4月7日。各省志愿个数、选科模式与春考/职教叫法按各省2026年招生工作规定核对，逐省细节以本省考试院当年文件为准。</p>
+  </footer>
+</main>
+
+<button type="button" id="returnBtn" aria-label="返回刚才阅读的位置">← 返回刚才位置</button>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+var PATHS=[
+["普通高考（夏季高考）","绝大多数人的主路","每年6月全国统一考试，本科和专科都靠它录取。强基、综合评价、专项、艺体等很多特殊计划，最后也要看高考分数。","普通高中应届、往届毕业生和符合本省报名条件的社会考生。先在本省完成高考报名，没报名就不能考试、不能填志愿。","通常高三上学期在本省教育考试院系统或学校统一报名、缴费、体检；6月考语文、数学、外语和选考科目；出分后在网上填志愿，考试院按分数和志愿顺序投档，学校再录取。","身份证、户口本、学籍信息；选科要提前想清；高三准备一寸照片电子版。材料一般由学校组织收集。","适合几乎所有普高生。不适合想完全绕开文化课的人——但专科也有单招等保底路。","选错科目可能报不了想学的专业；志愿只填好学校、不填保底，可能滑档。平行志愿不是每个志愿都同时录取，系统从第一个志愿开始往后找。","选科提前1—2年；报名高三上学期","报名费通常几十到一百多元；正常读书不需额外培训费",[["教育部《关于做好2026年普通高校招生工作的通知》（教学〔2026〕1号，2026年1月22日发布）","http://www.moe.gov.cn/srcsite/A15/moe_776/s3258/202601/t20260121_1427110.html","全国招生总规则原文，重点看报名、考试、录取部分。"],["教育部2026年全国高考专题","http://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2026/2026_zt08/","教育部2026年高考政策、问答汇总页。"]]],
+["高职自主招生 / 高职单独招生（单招）","提前锁定专科","高职就是高等职业学校，毕业拿专科学历。自主招生、单独招生都是高考前由高职学校自己组织考试、提前录取。各省叫法不同：北京叫高职自主招生，陕西、四川等地叫高职单招或分类考试，江苏普高生叫高职提前招生，广东普高生有依学考录取，山东普高生叫高职综合评价招生。","已参加本省高考报名的普高生、中职生，具体对象各省不同。北京2026年是已参加北京高考报名的统考和单考考生都可报，每人限报一所院校；其他省有的能报多所、有的限报一所。","通常每年3—4月报名、考试、预录取。去本省教育考试院网站或目标高职学校招生网报名；考试多为文化素质（语文数学英语等）加职业适应性测试或职业技能测试，面试、学考成绩也可能算分；学校公布预录取名单，考生确认后正式录取，秋季和高考录取的新生一起入学。","身份证、高考报名信息、准考证、成绩或学考证明；中职生带技能证书、获奖证明可能加分或免试。提前1—3个月看学校简章，练语文数学英语基础和面试自我介绍。","适合成绩上本科希望不大、想提前锁定好专科专业的人；中职生想升专科也适合。不适合还想冲本科、且不愿放弃6月高考机会的人。","最重要：被单招正式录取后，通常不能再参加当年普通高考录取。它是保底，不是免费试一次。确认录取前务必想清；也别信收费包录取。","高三上学期开始留意，提前1—3个月准备","报名考试费通常几十到一百多元；不需要买高价培训，路费食宿自理",[["北京教育考试院2026年高职自主招生通知（首都之窗，2026年3月24日）","https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202603/t20260324_4564527.html","看北京的报名时间、限报一所、被录取后不再参加当年高考这几条；其他省看本省考试院当年单招通知。"]]],
+["春季高考 / 职教高考 / 对口升学 / 技能高考 / 3+证书","中职生的高考","这是中职生升本科、专科的专门考试。山东叫春季高考，江苏叫中职职教高考，湖北叫技能高考，广东叫3+证书（语文数学英语加一本职业技能证书），很多省叫对口升学。名字不同，骨架都是文化课加专业知识、技能。注意上海春考、天津春考不一样，见下一条。","中等职业学校毕业生为主，包括职高、中专、技校。山东春季高考面向中职应届毕业生和社会人员，普通高中应届毕业生不能报。","通常高三上学期随高考报名或单独报名，春季到5月考试。报名时选专业类别，比如建筑、护理、机电、电子商务，类别基本决定以后能报什么专业；考文化课、专业知识和技能操作；在本省填志愿，只能报本省投放计划的本科、专科院校。","身份证、学籍证明、技能证书；从高一高二就要把专业技能练扎实，文化课语文数学英语不能丢。提前确认自己中职专业对应哪个报考类别。","适合中职生想读本科或好专科。不适合普高生临时转来占便宜，多数省不允许。","专业类别选错，整年方向错位；只能报本省院校，不能拿山东规则套广东。技能考试时间可能比文化课早，别只盯着文化课日期。","中职入学就开始，至少提前1—2年练技能","报名费几十到一百多元；技能证书考试费另算，通常几百元以内",[["《山东省2026年普通高等学校考试招生（春季高考）工作实施办法》全文（未找到山东省教育招生考试院直达页，此为山东服装职业学院招生网转载的省文件；转载页未标注原文件发布日期，同文件2026年4月29日已公开发布）","https://www.sdfzxy.edu.cn/zsb/info/1003/4341.htm","看山东春考30个专业类别、知识与技能考试安排；报名依据鲁招考〔2025〕105号。正式报考以山东省教育招生考试院当年文件为准。"],["山东省教育招生考试院官网（入口）","http://www.sdzk.cn","当年春考文件在此发布；其他省点本页31省里的本省考试院链接，查本省职教高考当年办法。"]]],
+["上海春季考试招生（上海春招）和天津分类考试","同名不同命","上海春招是给普高生的本科提前场：1月考语文数学外语（每科150分、共450分），再参加院校自主测试（满分150分），招生院校都是本科（2026年26所，专业为特色或应用型本科试点专业）。天津俗称春考的是分类考试，中职生和普高生分开报，中职类有本科批次，普高类主要去高职。","上海春招：符合上海高考报名条件的普高生等。天津分类考试：中职毕业生和普高毕业生分别报考。","上海通常高三上学期报名，1月统一考试，之后填志愿、参加校测、录取；被春招录取后不再参加夏季高考录取。天津按市教育招生考试院当年分类考试通知报名考试填志愿。","身份证、高考报名信息；上海春招要提前看目标院校专业和校测要求，准备面试或专业测试。","上海春招适合想提前锁定应用型本科专业的上海考生。不适合只想拿它练手的人，因为录取后就锁定。","全国没有统一春季高考。外省经验不能套上海、天津，上海经验也不能套山东。","高三上学期前了解","报名费几十到一百多元；校测路费自理",[["上海市教育考试院2026年春招负责人访谈（2026年1月21日，含试点方案、实施办法链接）","https://www.shmeea.edu.cn/page/02300/20260121/20029.html","看2026年26所试点院校、志愿填报和自主测试安排，页内可打开沪教委学〔2025〕64号试点方案。"],["天津市教育招生考试院（招考资讯网，未找到2026年分类考试文件直达页）","http://www.zhaokao.net","2026年天津高职分类考试依据《2026年天津市高职院校分类考试招生实施办法》（津招办高发〔2025〕11号，2025年印发），报名通知在该站发布，重点分清中职类和普高类。"]]],
+["北京双培计划","北京专属","双培就是两个学校一起培养：学生学籍在北京市属高校（北京自己办的大学），前几年到在京中央高校（教育部等中央部门办的名校）上课学习，2026年合作校名单在本页「高校名单列全」里按市属校逐所列出，后几年回市属高校完成学业，毕业证发市属高校的。","只面向北京考生，通常按考生所在区分配计划。不是全国考生都能报。","不需要单独考试报名。参加北京普通高考，出分后在本科提前批普通类B段填报双培志愿（2026年B段为双培计划、农村专项计划，首都师范大学另有乡村教师支持计划；2026年未安排外培计划招生），按考生报名所在区投放计划、不同区计划不互调，考试院按分数、志愿和各区计划投档录取，只录取有专业志愿的考生、不进行专业调剂。个别专业对单科成绩、选科有要求，看招生章程。","正常高考准备即可；提前看市属高校和合作中央高校、专业是否适合自己，数学、外语等单科别太弱。","适合北京考生想用相对低一点的分数接触名校课程。不适合只冲着名校毕业证来的人——毕业证不是合作名校的。","双培不是转学籍到名校，也不是保研保证。去名校上课课程难度大，要能跟上；各区计划不同，不能只看全市最低分。近年个别学校双培计划有取消或调整，以当年招生计划为准。","高三填志愿前了解即可","按市属高校公办标准交学费，通常每年几千元；不需额外报名费",[["《北京市2026年普通高校招生工作规定》（北京考试报，2026年5月12日）","https://bjksb.bjeea.cn/uploads/soft/260526/1902期2版.pdf","看双培在本科提前批普通类B段的志愿设置和录取规则；各区计划、逐专业合作校看北京教育考试院当年《招生专业目录》。"]]],
+["北京外培计划","北京专属","外培就是市属高校和境外高校一起培养：学生先在国内市属高校学习，再到国外合作大学学习一段时间，常见是国内加国外分段培养，具体几年在外看专业。毕业证、学位按招生章程约定。","只面向北京考生。注意：2026年北京市属院校未安排外培计划招生，以下为外培招生年份的规则。很多专业要求高考外语成绩较高，如北京服装学院2025年普通类外培要求外语不低于110分（满分150），北京第二外国语学院外培要求外语120分及以上；各校不同。","不单独考试。外培招生年份参加北京高考，在本科提前批普通类B段填外培志愿，按分数和各区计划录取。入学后还要达到国外合作院校的语言等入学标准。2026年无外培招生计划，是否恢复以当年招生计划为准。","英语要提前练好；准备护照、签证材料在录取后办理；家里要算清国外生活费。","适合北京考生、英语好、想出国学习但希望走公办招生通道的人。不适合英语弱、家庭承担不了国外生活费的人。","外培不是自费留学：按北京市访学项目管理办法，海外高校学费由市财政全额资助，并资助一次往返机票；家庭经济困难学生的海外生活费有固定额度资助，非困难学生的住宿、伙食等生活费自理。国内学费按公办标准。达不到国外院校语言标准可能无法派出，具体资助以当年文件和学校章程为准。","英语提前1—3年准备","国内学费每年几千元；海外学费市财政全额资助，生活费困难学生有资助、非困难学生自理",[["《北京市2026年普通高校招生工作规定》（北京考试报，2026年5月12日）","https://bjksb.bjeea.cn/uploads/soft/260526/1902期2版.pdf","看2026年本科提前批普通类B段设置；2026年未安排外培计划招生。"],["北京市教育委员会、财政局《北京高校学生访学项目管理办法（试行）》（2019年5月22日发布）","https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_58675.html","看双培、外培定义和外培海外学费全额资助、生活费资助条件。"],["北京服装学院2025年外培招生说明（阳光高考转载，2025年5月12日）","https://www.chsi.com.cn/gkxx/zbzrft/zx/202505/20250512/2293378896.html","最近一年外培示例：看外语单科门槛；2026年无外培招生，恢复年份看目标学校当年说明。"]]],
+["北京农村专项和市属高校其他特色计划","北京专属","北京农村专项是给北京远郊区农村户籍考生的单独计划，市属高校拿出名额、单独划线录取。市属高校特色计划还包括双培、外培，以及个别学校的中外合作、京津冀职教园区等项目，名字各校不同，都要在招生章程里看清培养地点和毕业证。","农村专项限户籍和学籍均在门头沟、房山（含燕山）、通州、顺义、昌平、大兴（含经开区）、怀柔、平谷、密云、延庆10个区、且为农业户口的考生，具体以当年文件为准。其他特色计划按各校章程。","参加北京高考，在本科提前批普通类B段填志愿，按分数录取，一般不单独考试。农村专项要先通过资格审核。","户口本、身份证，农村专项准备户籍证明；提前确认自己区里有没有计划、想报专业在哪个校区上课。","适合符合户籍条件的北京远郊农村考生。不适合户籍不在规定范围的人，填了也无效。","农村专项不是全国农村专项，外省考生不能报；特色计划名字好听不等于毕业证含金量自动变高，看清学籍学校、培养地点、收费。","高三上学期核资格","公办收费为主，每年几千元",[["《北京市2026年普通高校招生工作规定》（北京考试报，2026年5月12日）","https://bjksb.bjeea.cn/uploads/soft/260526/1902期2版.pdf","看农村专项在本科提前批普通类B段的志愿设置；资格、各区计划看北京教育考试院当年招生专业目录。"]]],
+["综合评价招生（以北京外国语大学为例）","高考分加学校测试","综合评价就是不只看高考分，还把学校自己组织的测试（校测）、学业水平成绩、综合素质材料按比例合成总分录取。浙江叫三位一体，上海有综合评价批次，山东、江苏、广东、北京等地都有学校开展。北外综合评价是面向一带一路外语专业的，2026年招生实施省份共31个，包括新疆、西藏（以当年简章招生范围为准）。","各校不同。北外2026年已取消成绩排名和单科排名的硬性要求、改为综合评估，具体报名条件看当年简章。","以北外2026年为例：3月21日到4月26日在北外本科招生网报名系统报名上传材料，不用邮寄纸质材料；5月下旬公布初审通过名单；6月中旬到北外参加能力测试，面试满分50分，外语口试25分加中文面试25分；总分30分且两项各至少15分算合格；综合评价成绩等于高考实考分乘70%加能力测试折算分乘30%；合格后填综合评价志愿，按综合成绩录取。未录取不影响后续批次。其他学校比例和时间不同，高考成绩占比从一半左右到85%不等，如山东试点高校高考成绩占比原则上不低于50%、上海综合评价批次高考占85%。","身份证、成绩单排名证明、学校推荐信、获奖证书复印件；提前练外语口语、中文表达和对报考专业的了解。北外报名和测试不收费，家庭困难可申请资助。","适合成绩不错、表达能力强、有学科或语言特长的人。不适合只想靠校测大幅拉分、高考基础很弱的人，高考分通常仍占大头。","必须提前报名和参加校测，错过报名出分后补不了；校测时间可能在高考后不久，要提前安排路费住宿。不同学校不能互相套用比例。","至少提前半年，口语表达提前1年练更好","北外报名测试免费；一般学校报名费几十到几百元，路费住宿自理",[["北京外国语大学2026年综合评价招生简章（未找到北外招生网直达页，此为北京市政府门户首都之窗2026年4月7日发布的简章全文）","https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202604/t20260407_4575710.html","看37个招生专业、31个实施省份、3月21日至4月26日报名、面试怎么考、70%加30%怎么算。"],["教育部办公厅2026年特殊类型招生通知原件PDF（教学厅〔2025〕7号，2025年10月17日印发，河南省教育考试院发布）","https://xcoss.henan.gov.cn/typtfile/20251114/7add2c8864134c50b558534a3b2fd23c.pdf","综合评价等特殊类型招生的全国总要求。"]]],
+["国家专项计划","农村和脱贫地区倾斜","国家拿出一批重点大学名额，专门招收脱贫地区（原贫困县等实施区域）的学生，单独填志愿、单独录取，分数通常比普通批同校低一些。","同时满足三项：符合高考报名条件；本人具有实施区域当地连续3年以上户籍，父亲或母亲或法定监护人具有当地户籍（注意国家专项不要求农村户口，这一点和地方、高校专项不同）；本人在户籍所在县高中连续3年学籍并实际就读。","高三按本省通知申报资格、审核、公示；高考后在规定批次填国家专项志愿，按高考分数录取。招生学校为中央部门所属高校和各省所属重点高校，按省投放计划，名单查本省当年招生计划（本页名单区有查法）。","户口本、身份证、学籍证明；高一入学前就要确认户籍和学籍是否连续，别中途转学、迁户口把资格弄没。","适合户籍学籍在实施区域、成绩能冲重点大学但差一点的人。不适合户籍学籍不在实施区域的人。","不是所有农村孩子都能报，先看自己县在不在实施区域名单。资格要提前申报公示，不是出分后自动享受。","从高一开始保持户籍学籍连续","不额外收费，大学学费按学校标准，困难学生可申请助学贷款",[["四川省2026年重点高校招生专项计划工作通知（2026年4月15日，示例省份）","https://www.sczk.com.cn/News/7c5f41d918ea43da8c607c6fe6fbbb46.html","看国家专项实施区域附件和资格条件；本省考生看本省考试院当年专项通知。"],["贵州省招生考试院专项计划问答（2026年6月26日）","https://zsksy.guizhou.gov.cn/gzgkwbh/cjwt/202606/t20260626_90562128.html","看国家、地方、高校专项区别。"]]],
+["地方专项计划","本省农村倾斜","本省拿出省属骨干大学名额，专门招本省农村学生。道理和国家专项一样，但学校主要是本省的大学，实施区域和条件由本省定。","本省农村户籍、学籍、实际就读等条件，各省细则不同，通常也要求连续3年户籍和3年学籍。","按本省通知申报审核公示，高考后在地方专项批次填志愿，按高考分数录取。","户口本、身份证、学籍证明；提前问班主任本省地方专项覆盖哪些县、哪些学校。","适合本省农村、想读省内重点大学的人。不适合户籍不在本省农村实施区域的人。","各省差异最大，不能看外省文章就以为自己符合。招生学校层次一般低于国家专项，但更容易够得着。","从高一开始保持户籍学籍连续","不额外收费",[["四川省2026年重点高校招生专项计划工作通知（2026年4月15日，示例省份）","https://www.sczk.com.cn/News/7c5f41d918ea43da8c607c6fe6fbbb46.html","看地方专项由省属重点高校承担、实施区域如何划；本省名单看本省考试院当年文件。"],["贵州省招生考试院专项计划问答（2026年6月26日）","https://zsksy.guizhou.gov.cn/gzgkwbh/cjwt/202606/t20260626_90562128.html","看三大专项区别。"]]],
+["高校专项计划","重点大学面向农村","教育部直属等重点高校拿出名额，招边远、脱贫、民族等地区县以下农村学生。自2026年起全国统一调整（教育部教学司〔2026〕4号）：不再由高校组织报名、资格审核和校测，不再单独发布招生简章，改由省级统一审核资格，按高考成绩和志愿录取，录取分数不低于本省特殊类型招生控制分数线。","本人及父母一方户籍在实施区域农村，本人连续3年以上户籍，户籍所在县高中连续3年学籍并实际就读，成绩优良。","按本省通知申报资格审核公示，高考后填高校专项志愿，按高考分数录取。旧年份的高校单独报名、校测经验不要再套用。","户口本、身份证、学籍和成绩证明；保持户籍学籍连续。","适合农村地区成绩优秀、想冲重点大学的人。不适合成绩离重点大学很远、指望专项大幅降分的人，降分有限。","高校专项、国家专项、地方专项是三条不同的路，学校和批次不同，符合条件的可以都关注，但志愿批次别填错。","从高一开始保持户籍学籍连续","不额外收费",[["安徽省教育招生考试院2026年专项计划工作通知（阳光高考转载，2026年4月7日）","https://www.chsi.com.cn/gkxx/zc/ss/202604/20260407/2293461516.html","看教学司〔2026〕4号下高校专项省级审核、取消校测的原文口径。"],["四川省2026年重点高校招生专项计划工作通知（2026年4月15日）","https://www.sczk.com.cn/News/7c5f41d918ea43da8c607c6fe6fbbb46.html","看2026年高校专项招生高校不变、省级审核资格的安排；95所学校名单在本页「高校名单列全」。"]]],
+["强基计划","名校基础学科","39所试点名校选拔喜欢数学、物理、化学、生物、历史、哲学、古文字等基础学科，或芯片、智能科技、新材料等国家急需方向的学生，本科和研究生衔接培养。","高考成绩优异，或数学物理等学科竞赛获奖达到破格条件的考生。普通成绩中游很难入围。","每年4月在阳光高考强基计划报名平台报名，限报一所学校；6月高考；高考后确认参加校考；学校按高考成绩确定入围名单，7月初校考（笔试、面试、体育测试）；综合成绩中高考成绩占比不低于85%；录取后不再参加后续批次，未录取不影响后续志愿。","身份证、成绩、竞赛获奖证明；提前了解专业到底学什么，准备面试表达。","适合真心喜欢基础学科、愿意长期读书搞研究的人。不适合只想借强基低分进名校、入学后转热门专业的人，转专业受限。","限报一所，选错学校就没第二次；专业偏基础，就业和读研路径要提前想清。","至少提前1年了解，竞赛破格需多年积累","报名通常免费或低收费，校考路费住宿自理",[["山东大学2026年强基计划招生简章（阳光高考，2026年4月9日）","https://www.chsi.com.cn/gkxx/qjjh/202604/20260409/2293461688.html","看4月报名、校考、高考占85%的完整流程；每年4月看目标学校当年简章。"],["阳光高考强基计划报名平台（报名系统入口）","https://bm.chsi.com.cn/jcxkzs/","每年4月在此报名，限报一所；非报名期页面可能关闭。"]]],
+["保送生","免高考极少数","不用参加高考录取、直接被大学录取的极少数人。","只有四类：学科奥林匹克竞赛国家集训队成员、16所具有推荐资格的外国语中学推荐的优秀学生（名单在本页「高校名单列全」列全）、公安英烈子女、退役运动员。普通学生努力也申请不到这个资格。","由学校推荐、大学考核、省级审核公示，阳光高考平台公示拟录取名单。外国语中学保送多限小语种等语言专业。","竞赛成绩、学校推荐材料、运动员等级等资格证明。","只适合已经具备上述资格的人。不适合普通家庭当升学计划。","网上卖保送名额的都是骗局。保送不是花钱买的，也不是成绩好就能申请。","资格积累多年","报名考核费用低",[["学信网：哪些外国语中学具有推荐保送生的资格（2026年1月12日更新）","https://kl.chsi.com.cn/wap/help/ckjjfa.action?id=w8ei34mozarqmm00","16所外国语中学名单原文。"],["教育部办公厅2026年特殊类型招生通知原件PDF（教学厅〔2025〕7号，2025年10月17日印发，河南省教育考试院发布）","https://xcoss.henan.gov.cn/typtfile/20251114/7add2c8864134c50b558534a3b2fd23c.pdf","看保送生四类资格和考核要求。"]]],
+["少年班和英才班","低龄拔尖","招年龄小、数理天赋特别突出的学生提前进大学，少年班共3所：中国科学技术大学、西安交通大学、东南大学；另有清华数学英才班、北京大学物理卓越计划两类英才选拔。","年龄、年级有严格限制，多为高二及以下甚至初中生，学科成绩远超同龄人。","各校秋冬季发布简章，网上报名、初审、笔试面试，有的还要参加高考并达到要求。西安交大少年班选拔不走普通高考流程，具体以当年简章为准。","成绩单、获奖证明、学校推荐；数理基础要多年积累。","只适合极少数天赋突出且心理成熟的孩子。不适合普通孩子跳级硬冲。","报名时间早，错过就没机会；年龄卡得很严。普通家庭不必为少年班打乱正常学习节奏。","提前多年","报名费几百元以内，考试路费自理",[["教育部办公厅2026年特殊类型招生通知原件PDF（教学厅〔2025〕7号，2025年10月17日印发，河南省教育考试院发布）","https://xcoss.henan.gov.cn/typtfile/20251114/7add2c8864134c50b558534a3b2fd23c.pdf","少年班、英才班属特殊类型招生，看全国总要求；各校简章每年秋冬在学校招生网发布。"]]],
+["艺术类招生（艺考）","美术音乐舞蹈等","先考专业，再结合高考文化课录取。美术与设计、音乐、舞蹈、表（导）演、播音与主持、书法等先参加省级统考（全省统一专业考试），少数学校专业另有校考（学校自己考）。","有艺术特长、参加统考的考生。艺术史论、编导等部分专业不组织专业考试，按文化课录取。","高三上学期高考报名时同时报艺术类统考，冬季参加统考（音乐、舞蹈、表（导）演、播音与主持、美术与设计、书法六类，戏曲类为省际联考）；少数经批准的校考专业再报学校校考，参加校考须先通过对应类别省统考；6月考文化课；填志愿时按本省综合分公式录取，使用省统考成绩的专业高考文化课占比原则上不低于50%，艺术类本科文化课录取控制线原则上不低于普通本科线的75%。","身份证、准考证、画具乐器等专业用品；作品、训练记录。专业训练通常从高一高二开始。","适合真有艺术基础和兴趣的人。不适合文化课很弱、临时抱佛脚想走捷径的人，现在文化课要求不低。","统考类别和可报专业必须对应；校考学校和专业已大幅减少。培训费很贵，家庭困难要先算账，学校艺术课和统考大纲是免费依据。","至少提前1—3年训练","统考报名费几十到几百元；校外培训可能数千到数万元，非必需，先问学校老师",[["教育部办公厅2026年特殊类型招生通知原件PDF（教学厅〔2025〕7号，2025年10月17日印发，河南省教育考试院发布）","https://xcoss.henan.gov.cn/typtfile/20251114/7add2c8864134c50b558534a3b2fd23c.pdf","看2026年艺术类统考、校考要求；省级统考具体安排看本省考试院当年通知。"]]],
+["体育类专业招生（体育统招）","体育教育等专业","参加全省体育专业统考，再参加高考，按综合成绩录取体育教育、社会体育等专业。","有一定体育专长、身体合格的考生，不要求运动员等级证书。","高考报名时报体育类，参加本省体育统考（跑跳投等项目各省不同），6月考文化课，填体育类志愿。","身份证、运动服鞋；提前训练统考项目，文化课不能丢。","适合体育好、想当体育老师或从事体育工作的人。不适合只想低分上本科、完全不爱体育的人。","体育统招、体育单招、高水平运动队是三条不同的路，别混。文化课和专业都要过线。","提前1—3年训练","统考报名费几十到几百元",[["教育部办公厅2026年特殊类型招生通知原件PDF（教学厅〔2025〕7号，2025年10月17日印发，河南省教育考试院发布）","https://xcoss.henan.gov.cn/typtfile/20251114/7add2c8864134c50b558534a3b2fd23c.pdf","体育类专业招生参照特殊类型要求执行；本省体育统考安排看本省考试院当年通知。"]]],
+["体育单招（运动训练、武术与民族传统体育）","运动员单独考试","有运动员等级证书的人，单独考文化课和体育专项，录取运动训练、武术与民族传统体育专业。","具备二级（含）以上运动员技术等级称号，项目与报考项目一致，并已参加普通高考报名。","每年12月起在中国运动文化教育网或体教联盟APP（手机应用）体育单招系统注册报名（2026年自12月1日起），最多报2所学校；3月下旬考文化课语文数学政治英语四科，每科150分、总分600分；再参加体育专项全国统考；按综合成绩录取。被录取后不再参加普通高考录取。","运动员等级证书、身份证、高考报名信息；提前确认等级证书审批日期在规定范围内。","适合有二级以上证书、想读运动训练专业的人。没有证书的人报不了。","等级证书项目必须和报考项目一致；文化课单独考，不是免考。报名系统和时间与普通高考不同，错过无法补报。","证书提前多年取得","考试费几百元左右，专项考试路费自理",[["2026年体育单招考生指南（广东省教育考试院发布）","https://eea.gd.gov.cn/bmbk/bkzn/content/post_4805815.html","看注册报名时间、文化课科目、最多报2所学校；每年冬季发布当年指南。"],["中国运动文化教育网（体育单招报名系统入口）","https://www.ydyeducation.com","每年12月起在此注册报名，非报名期系统关闭。"]]],
+["高水平运动队","名校招体育特长生","大学招收体育水平很高的学生，入学后代表学校参加比赛，读普通专业或体育学类专业。","获得国家一级运动员（含）以上技术等级称号者；2027年起还要求近三年在规定全国性比赛中获得前八名。","在规定时间内按体育总局指定方式报名参加专业测试，专业测试全部全国统考，学校不再组织校考；必须参加普通高考，文化成绩达到学校公布要求后录取。","一级运动员证书、比赛成绩证明、身份证；文化课要达到要求。","适合体育成绩突出、文化课也不差的人。不适合只有二级证书的人，应看体育单招。","高水平运动队不是体育单招，文化课用高考成绩，门槛更高。学校招生项目和名额很少。","证书和比赛成绩提前多年","考试费几百元左右",[["教育部办公厅2026年特殊类型招生通知原件PDF（教学厅〔2025〕7号，2025年10月17日印发，河南省教育考试院发布）","https://xcoss.henan.gov.cn/typtfile/20251114/7add2c8864134c50b558534a3b2fd23c.pdf","看一级运动员、专业测试全国统考、文化成绩要求。"],["中国运动文化教育网（报名与专业测试入口）","https://www.ydyeducation.com","看当年高水平运动队报名和专业测试安排。"]]],
+["招飞（空军、海军、民航飞行员）","提前批定向","招收飞行学员。空军、海军是军校飞行员，民航是普通大学飞行技术专业，毕业后当飞行员。","身体、视力、身高、年龄、成绩、政治考核都有硬标准。空军招飞须选考物理，海军招飞须选考物理和化学，两者年龄一般17至20周岁、预期高考成绩达到本省特殊类型招生控制分数线；民航飞行技术专业对语种、视力等有要求，以当年简章为准。","高三上学期9—10月开始报名初选，之后复选、定选、体检、心理选拔、政治考核；参加高考，提前批填志愿录取。民航在中国民用航空招飞信息系统报名。","身份证、户口本、成绩单；保护视力，别做近视手术前先查标准，有些招飞不接受矫正手术。","适合身体条件好、成绩中上、真想当飞行员的人。不适合视力身高不达标还花钱培训的人。","报名在高三秋天就开始，等高考结束全晚了。体检一票否决项多，先自查再投入。","高三上学期报名，身体条件从小注意","报名体检通常免费或低收费，路费自理",[["中国民用航空招飞信息系统（报名入口）","https://mhzf.caac.gov.cn","民航招飞注册报名，每年秋季开放。"],["教育部《关于做好2026年普通高校招生工作的通知》（教学〔2026〕1号，2026年1月22日发布）","http://www.moe.gov.cn/srcsite/A15/moe_776/s3258/202601/t20260121_1427110.html","空军、海军招飞在提前批录取，看全国招生总规则；报名看当年招飞简章。"]]],
+["军校、警校等提前批","提前录取定向就业","军队院校、公安院校公安专业、司法、消防、海关等在普通批之前录取。提前批就是先录这一批，没录上不影响后面普通批，录上了就不能再参加普通批。","年龄、身体、政治考核（政审，就是审查本人和家庭政治背景、有无违法犯罪等）、面试体能合格。军校通常要求未婚、16到20周岁、高考成绩达到特殊类型控制线或一本线左右；警校公安专业16到22周岁等，以当年通知为准。","高考后按本省通知参加政治考核、填提前批志愿、划线后参加面试体检体能测试，按分数投档录取。","身份证、户口本、政治考核表；提前锻炼体能，保护视力。","适合真想当军人、警察等，纪律性强的人。不适合只图免学费或包分配、受不了严格管理的人。警校毕业还要参加公安机关考试录用才能入警，不是毕业自动当警察。","提前批志愿填错、政审体检不合格都不会投档；军校警校标准不同，不能混用。没有内部指标，许诺保录取的不要信。","高三下学期准备政审体能","报名体检通常免费或低收费",[["教育部《关于做好2026年普通高校招生工作的通知》（教学〔2026〕1号，2026年1月22日发布）","http://www.moe.gov.cn/srcsite/A15/moe_776/s3258/202601/t20260121_1427110.html","军警等提前批录取看全国招生总规则；政审体检安排看本省考试院和公安厅、省军区当年通知。"]]],
+["公费师范生","免学费当老师","国家或地方出钱培养师范生，在校免学费、免住宿费、发生活补助，毕业后到中小学当老师并服务一定年限。部属师范大学公费师范生通常服务6年。","有志于当老师，高考成绩达到录取要求。国家公费师范生由6所教育部直属师范大学招生，地方公费师范生由各省确定的省属师范院校招生，培养院校名单查本省当年文件（本页名单区有查法）。","参加高考，在本科提前批填公费师范生志愿，按分数录取；录取后签协议。2024年起部属师范大学实行本研衔接公费教育（国办发〔2024〕27号）：本科4年加教育硕士2年，毕业后从事中小学教育教学工作6年以上，以当年简章为准。","身份证、户口本；提前想清是否愿意回生源省、到基层学校教书。","适合想当老师、家庭经济压力大、愿意回乡就业的人。不适合只图免费、毕业就想违约去大城市的人，违约要退费并记诚信档案。","公费不等于轻松，分数并不低；服务地点和年限签约前逐字看清。","填志愿前了解","在校免学费住宿费并补助生活费",[["国务院办公厅转发《教育部直属师范大学本研衔接师范生公费教育实施办法》（国办发〔2024〕27号，教育部2024年6月14日发布）","http://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202406/t20240614_1135654.html","看6所部属师范大学、本研衔接和服务6年以上的原文。"],["贵州省招生考试院问答（2026年6月26日）","https://zsksy.guizhou.gov.cn/gzgkwbh/cjwt/202606/t20260626_90562128.html","看国家公费师范生、优师专项、免费医学生区别。"]]],
+["优师计划（优师专项）","定向培养乡村教师","中西部欠发达地区优秀教师定向培养计划（教师〔2021〕4号），为脱贫县和陆地边境县中小学定向培养老师，属于公费师范生的一种，毕业后到生源省份定向县学校任教不少于6年。","愿意到定向县中小学长期任教，高考成绩达到要求。国家优师由6所部属师范大学承担，地方优师由各省确定的地方师范院校承担，名单查本省当年文件。","参加高考，提前批填优师专项志愿，录取后签协议，毕业后按协议到定向县任教并服务规定年限。","身份证、户口本；提前了解定向县位置和生活条件。","适合愿意回县乡当老师的人。不适合不愿去定向县的人。","优师和普通公费师范区别在就业地点更明确、更基层。签约前看清定向县和服务期。","填志愿前了解","免学费住宿费并补助生活费",[["贵州省招生考试院问答（2026年6月26日）","https://zsksy.guizhou.gov.cn/gzgkwbh/cjwt/202606/t20260626_90562128.html","看优师专项全称和定向县说明；本省定向县和培养院校看本省当年文件。"]]],
+["免费医学定向生（农村订单定向免费医学生）","免学费当基层医生","国家出钱培养医学生，免学费住宿费、补助生活费，毕业后参加住院医师规范化培训（或助理全科医生培训），完成后到乡镇卫生院等基层医疗机构实际服务6年以上。","通常要求本人及父亲或母亲或法定监护人户籍在定向县（多为农村区域），本人当地连续3年以上户籍，户籍所在县高中连续3年学籍并实际就读，各省细则不同。","申报资格审核公示，参加高考，提前批填志愿录取；录取后与培养学校和定向县卫生健康等部门签就业协议，不签视为放弃入学。","户口本、身份证、学籍证明；选科通常要物理化学等，提前看专业要求。","适合农村孩子想当医生、愿意回乡镇卫生院工作的人。不适合只想免费读医、毕业去大城市医院的人。","服务期长，违约后果严重；基层工作条件要提前了解。资格户籍学籍卡得严。","从高一保持户籍学籍，选科提前规划","在校免学费住宿费并补助生活费",[["江西省卫生健康委员会2026年订单定向医学生公告（示例省份）","https://hc.jiangxi.gov.cn/jxswsjkwyh/klzp119/pc/content/content_2077320260523565056.html","看2026年培养院校3所列全和分县计划查法；本省看本省卫健委、教育厅当年文件。"],["贵州省招生考试院问答（2026年6月26日）","https://zsksy.guizhou.gov.cn/gzgkwbh/cjwt/202606/t20260626_90562128.html","看免费医学生条件、签协议和服务年限。"]]],
+["公费农科生等地方定向培养","地方出钱定向就业","山东有公费农科生，各省还有定向培养教师、医生、农技人员项目，免学费或补助，毕业后回基层单位服务。培养院校和定向单位由各省逐年公布，没有全国统一名单。","户籍、生源地、服务意愿符合本省规定。","参加高考，在提前批或定向志愿填报考，录取后签协议。","户口本、身份证；看清服务单位和年限。","适合目标明确、想减轻家庭负担、愿意回基层的人。不适合只图免费的人。","每个省项目名字和条件不同，只看本省考试院和招生章程。","填志愿前了解","免学费或补助，以章程为准",[["教育部《关于做好2026年普通高校招生工作的通知》（教学〔2026〕1号，2026年1月22日发布）","http://www.moe.gov.cn/srcsite/A15/moe_776/s3258/202601/t20260121_1427110.html","定向培养在提前批录取；具体项目、培养院校和服务单位看本省考试院当年招生计划。"]]],
+["民族班和预科班","少数民族倾斜","预科是先读一年预科课程，合格后转入本科专业；民族班是面向少数民族考生单独编班或单独划线录取。招生院校以民族院校和西部省份高校为主，具体名单看本省当年招生计划。","少数民族考生，部分含边防子女等，资格和加分各省不同。","参加高考，填预科或民族班志愿，按单独划线或降分政策录取。预科结业后按成绩分配本科专业。","民族成分证明、户口本、身份证；提前核对加分和报考资格。","适合符合资格的少数民族考生。不适合不符合资格、想借身份占便宜的人，审核很严。","预科多读一年，专业入学时未定，转入专业看预科成绩。加分政策逐年收紧，以当年文件为准。","高三报名时核资格","学费按学校标准，预科阶段收费看章程",[["教育部《关于做好2026年普通高校招生工作的通知》（教学〔2026〕1号，2026年1月22日发布）","http://www.moe.gov.cn/srcsite/A15/moe_776/s3258/202601/t20260121_1427110.html","民族班、预科录取看全国招生总规则；加分和报考资格看本省考试院当年文件。"]]],
+["港澳高校招生","用高考分申请港澳大学","香港、澳门大学面向内地招生。可面向内地招本科生的港澳高校共21所（香港15所、澳门6所）。其中只有香港中文大学（本科提前批）、香港珠海学院（普通类本科批）走高考统招填志愿，香港城市大学2026年起已退出统招；其他港澳高校均为独立招生，自己去学校官网申请，用高考成绩加英语成绩、面试录取。澳门高校录取不影响内地志愿，香港独立招生确认就读后内地高校不再录取，具体以当年指南为准。","参加当年高考，成绩和英语单科达到学校要求。港澳高校共21所可面向内地招本科生，香港15所、澳门6所，以教育部名单为准。","统招的填高考志愿；独立招生的秋冬季到学校官网报名交申请费，高考后交成绩，学校面试录取。","身份证、高考成绩、英语成绩、个人陈述、推荐信等；提前准备申请材料和费用。","适合英语好、家庭能承担较高学费生活费的人。不适合预算紧的人，港澳学费生活费远高于内地公办。","分清统招和独立招生，报名时间在高考前就开始。没有中介保录取，申请只走学校官网。","至少提前半年到1年","申请费几百元；学费生活费每年可能十几万元以上，以学校为准",[["阳光高考《2026年港澳高校内地招生报考指南》","https://gaokao.chsi.com.cn/gkzt/gagx2026","看21所港澳高校名单、统招还是独立招生；每年更新当年指南。"]]],
+["华侨港澳台联考","身份学生专用","华侨、香港、澳门、台湾学生参加的单独考试，考入内地大学，科目和内地高考不同。","有华侨、港澳台身份和居留证明的学生。内地普通考生不能参加。","在规定系统报名，参加联考，填志愿录取。","身份证明、居留证明、学历证明。","只适合符合身份条件的人。","不要把联考和港澳高校招生混为一谈，一个是港澳台学生来内地，一个是内地学生去港澳。","提前1年核资格","报名费几百元左右",[["内地高校面向港澳台招生信息网（官网入口）","https://www.gatzs.com.cn/","看当年联考和港澳台招生简章、报名安排。"]]],
+["中外合作办学","国内大学加国外课程","国内大学和国外大学合作办专业或学院，高考录取，在国内上课，部分课程外教授课或到国外学习一段时间。毕业可能拿国内毕业证学位证，也可能同时拿国外学位，看项目。","参加高考，成绩达到录取要求，英语基础较好，家庭能承担较高学费。","填高考志愿录取，和普通专业一样投档。报考前在教育部中外合作办学监管平台查项目是否经审批。","身份证、高考成绩；提前查批准书、学费、毕业证发哪个学校的。","适合想接触国际课程、预算够的人。不适合预算紧、英语很弱的人。","查不到审批信息的项目不要报。学费通常每年数万元，国外阶段另收费。分清计划内统招和计划外项目，计划外可能没有国内学籍。","填志愿前核查","学费每年数万元到十几万元，以章程为准",[["教育部中外合作办学监管工作信息平台（查询入口）","https://www.crs.jsj.edu.cn/","按中方学校加专业查批复信息，查不到就不要报。"]]],
+["出国留学（直接申请境外大学）","不走高考志愿","直接向国外大学申请，用高中成绩、语言成绩（雅思、托福等英语考试）等材料录取，不占高考志愿名额。","家庭经济条件允许，语言和学习能力较好。","提前1—2年准备语言考试、成绩单、推荐信、个人陈述，在学校官网申请，拿到录取后办签证。","护照、成绩单、语言成绩、存款证明；提前算四年学费生活费总账。","适合目标明确、预算充足的人。不适合借高利贷出国、指望毕业马上回本的人。","中介保录取、野鸡大学要警惕，查教育部涉外监管信息和学校官方网站。回国就业和学历认证提前了解。","提前1—2年","申请和语言考试数千元；学费生活费每年十几万到几十万元",[["教育部教育涉外监管信息网（查询入口）","https://www.crs.jsj.edu.cn/","查涉外办学和留学监管信息，核实学校资质。"]]],
+["贯通培养（3+2、3+4、2+3+2等）","中职专科本科连读","几个阶段连起来读：如中职3年加高职2年，毕业拿专科；中职3年加本科4年，毕业拿本科；北京有高端技术技能人才贯通培养。名字里的数字就是每段读几年。","中考或高考阶段按项目要求招生，各省各校不同。","中考或高考后填志愿录取，中间阶段有转段考试，合格才能进入下一阶段。","身份证、成绩单；提前看清转段条件、毕业证学校、总学费。","适合想早定专业方向、一步步升学的人。不适合想中途换专业的人，贯通专业基本锁定。","贯通不等于直升本科，转段考试不合格可能只能拿前段学历。看清是全日制统招学籍还是其他形式。","中考或高三填志愿前了解","学费按各阶段学校标准",[["教育部《关于做好2026年普通高校招生工作的通知》（教学〔2026〕1号，2026年1月22日发布）","http://www.moe.gov.cn/srcsite/A15/moe_776/s3258/202601/t20260121_1427110.html","贯通培养项目和转段要求看本省考试院和学校当年招生章程。"]]],
+["专升本（专科升本科）","专科毕业再升本科","专科生毕业前后参加本省专升本考试，考上后到本科学校再读2年左右，拿全日制本科毕业证。","高职专科应届毕业生为主，部分省往届、退役士兵有政策。","大三时在本省教育考试院报名，考公共课和专业课，填志愿录取。","专科成绩单、身份证；大一就保持成绩，英语数学提前准备。","适合高考只上专科、还想拿本科文凭的人。不适合专科三年完全不学习、最后临时抱佛脚的人。","专升本只能报本省本科院校，专业对口限制多。先上好专科、选好专业，比纠结学校名气重要。","专科入学就规划","报名费几十到一百多元；本科两年学费按学校标准",[["中国教育考试网（官网入口）","https://www.neea.edu.cn/","看国家教育考试信息；专升本报名和考试在本省教育考试院，查本省当年通知。"]]],
+["成人高考、自考、开放大学","工作后补学历","成人高考是参加全国统一入学考试后业余学习；自考是自己一门门考过所有科目拿毕业证；开放大学是验证注册入学、网上学习。都是非全日制为主的学历提升。","社会人员、在职人员，有高中或专科前置学历要求。","成人高考秋季报名考试；自考在本省考试院报名分科考试；开放大学在国家开放大学分部或学习中心注册。","身份证、前置学历证明；自考要长期自律学习。","适合工作后补专科本科学历的人。不适合应届生当主路，全日制统招认可度更高。","不要买假学历、包过服务，学籍学历在学信网查不到就是假的。报名只走本省考试院和开放大学官方渠道。","随时了解，按季报名","学费每年数千元左右，以学校为准",[["中国教育考试网（官网入口）","https://www.neea.edu.cn/","看成人高考、自学考试政策；报名在本省教育考试院。"],["国家开放大学（官网入口）","https://www.ouchn.edu.cn/","看开放教育当年招生和分部名单。"]]]
+];
+
+
+var PROVS=[
+["北京","华北","3+3","第二批 2017 启动 · 2020 首考","750","语数外 + 政史地物化生任选 3 科，选考等级赋分","院校专业组，本科批 30 个志愿","高职自主招生","面向普高与中职分别组织，以专科为主；北京没有上海式春考本科。","双培、外培等市属高校特色计划，综合评价（如北外），农村专项","自主命题；外语听说考试单独组织，选考科目在高考期间考。"],
+["天津","华北","3+3","第二批 2017 启动 · 2020 首考","750","语数外 + 6 科任选 3 科，等级赋分","院校专业组，本科 A 段 50 个、B 段 25 个志愿","高职分类考试（俗称春考）","中职、普高分开报考：中职类设有本科层次计划，普高类主要通向高职；2027 年起分类考试总分调整（中职类 800 分、普高类 700 分），以市高招办当年实施办法为准。","天津职业技术师范大学职业本科通道","自主命题；春考本科是天津区别于多数省份的特色。"],
+["河北","华北","3+1+2","第三批 2018 启动 · 2021 首考","750","语数外 + 物理/历史选一 + 化学生物政治地理选二","专业（类）+院校，本科、专科各 96 个志愿","对口升学 + 高职单招","中职生走对口升学（文化+专业），普高与中职也可参加高职单招提前锁定专科。","地方专项、免费医学生、公费师范等定向","考生大省，物理/历史两条线分别划线；无专业调剂，志愿梯度要拉开。"],
+["山西","华北","3+1+2","第五批 2022 启动 · 2025 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组，本科批 45 个志愿","对口升学 + 高职单招","中职对口升学与高职单独招生并行，专科保底通道较成熟。","公费师范、优师计划、地方专项","2025 年首届新高考，选科与志愿规则与老高考完全不同，往届经验失效。"],
+["内蒙古","华北","3+1+2","第五批 2022 启动 · 2025 首考","750","语数外 + 物理/历史选一 + 四科选二；蒙古语授课考生有相应科目安排","院校专业组平行志愿","高职对口升学 / 单招","中职对口与高职单招面向专科为主，部分本科计划以当年公布为准。","民族预科、蒙古语授课计划、定向培养、地方专项","民族教育政策多，蒙授、加授民族语文等类别报考资格须提前核对。"],
+["辽宁","东北","3+1+2","第三批 2018 启动 · 2021 首考","750","语数外 + 物理/历史选一 + 四科选二","专业（类）+院校，本科 112 个、专科 60 个志愿","对口升学 + 高职单招","中职对口升学可升本科专科，高职单招提前录取专科。","免费医学生、师范定向、地方专项","112 个志愿为全国最多之列，无调剂，填报工作量大，适合精细排梯度。"],
+["吉林","东北","3+1+2","第四批 2021 启动 · 2024 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组平行志愿","高职分类考试 / 对口升学","中职与普高分类考试招生，专科为主、含部分本科计划以当年为准。","免费师范、免费医学生、民族预科、地方专项","朝鲜语授课等民族教育安排按当年政策执行。"],
+["黑龙江","东北","3+1+2","第四批 2021 启动 · 2024 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组平行志愿","高职单招 + 对口升学","中职对口升学与高职单招并行，春季分类考试含本科层次计划以当年公布为准。","免费师范、免费医学生、边境地区定向、地方专项","考生人数相对少，省内高校计划占比高，定向基层计划值得关注。"],
+["上海","华东","3+3","第一批 2014 启动 · 2017 首考","660","语数外各 150 + 6 科选 3 科等级考（每科 70 分）；外语含听说测试","院校专业组，本科批 24 个志愿","春季考试招生（春招）+ 专科自主招生","春招面向普高生、全部本科、1 月考语数外加校测；中职生走三校生高考与专科自主招生。","综合评价批次、春招特色专业","全国唯一总分 660；春招与秋考是两条本科通道，春招录取后不再参加秋考录取。"],
+["江苏","华东","3+1+2","第三批 2018 启动 · 2021 首考","750","语数外 + 物理/历史选一 + 四科选二，再选科目等级赋分","院校专业组平行志愿","中职职教高考 + 高职提前招生","中职职教高考（原对口单招）文化+技能、按科目组考试；普高生高职提前招生锁定专科。","综合评价 A/B 类、高校专项、中外合作","教育大省，综合评价与提前招生体系成熟；旧 480 分制已成历史。"],
+["浙江","华东","3+3","第一批 2014 启动 · 2017 首考","750","语数外 + 政史地物化生技术 7 科选 3 科，等级赋分；外语与选考可考两次取高分","专业（类）+院校，80 个志愿","单独考试招生（中职）+ 高职提前招生","中职单考单招按专业类别考试；普高高职提前招生专科保底。","三位一体综合评价、地方专项","全国唯一选考含技术、选考两次的省份；三位一体是浙江标志性通道。"],
+["安徽","华东","3+1+2","第四批 2021 启动 · 2024 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组平行志愿","对口升学 + 高职分类考试","中职对口升学与高职分类考试并行，本科专科计划以当年为准。","地方专项、定向师范与医学生","考生大省，省内本科计划竞争激烈，专项资格提前核对。"],
+["福建","华东","3+1+2","第三批 2018 启动 · 2021 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组平行志愿","高职院校分类考试","面向中职与普高分别组织，文化+职业技能，含本科与专科计划。","地方专项、免费师范与医学生","分类考试是福建职教升学主通道，录取后一般不再参加普通高考录取。"],
+["江西","华东","3+1+2","第四批 2021 启动 · 2024 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组平行志愿","三校生对口升学 + 高职单招","中职三校生对口升学，高职单招提前锁定专科。","地方专项、定向培养","农村考生多，地方专项与定向计划覆盖面值得重点看。"],
+["山东","华东","3+3","第二批 2017 启动 · 2020 首考","750","语数外 + 6 科任选 3 科，选考等级赋分","专业（类）+学校，常规批 96 个志愿","春季高考 + 高职单招/综合评价招生","春考面向中职应届与社会人员，普高应届不能报；总分 750、30 个专业类别；普高专科保底走高职综合评价招生。","综合评价试点10所（名单见本页高校名单列全）、公费师范生、免费医学生、公费农科生","详见本页「山东细看」；考生大省，96 志愿无调剂。"],
+["河南","华中","3+1+2","第五批 2022 启动 · 2025 首考","750","语数外 + 物理/历史选一 + 四科选二","混合：本科批 48 个院校专业组志愿，提前批与艺体批 64 个专业+院校志愿","对口升学 + 高职单招","中职对口升学规模大，高职单招面向普高与中职。","地方专项、免费医学生、优师计划","全国考生第一大省；志愿混合模式全国独一份，填报时分清批次规则。"],
+["湖北","华中","3+1+2","第三批 2018 启动 · 2021 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组平行志愿","技能高考 + 高职单招","技能高考面向中职生，文化+技能、按专业类别，可升本科专科；普高走高职单招保底。","地方专项、定向培养","技能高考是湖北职教品牌，技能成绩占比高，适合动手能力强的中职生。"],
+["湖南","华中","3+1+2","第三批 2018 启动 · 2021 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组平行志愿","对口升学 + 高职单招","中职对口升学与高职单招并行。","地方专项、公费师范与医学生、定向培养","公费定向培养体系较完善，基层定向计划多。"],
+["广东","华南","3+1+2","第三批 2018 启动 · 2021 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组平行志愿","3+证书 + 依学考录取 + 高职自主招生","中职生 3+证书（语数英+技能证书）可升本科专科；普高生依学考成绩录取专科；另有高职自主招生。","综合评价12所（北京外国语大学、浙江大学、中山大学、华南理工大学、南方科技大学、西湖大学、西交利物浦大学、北师香港浸会大学、上海纽约大学、昆山杜克大学、香港中文大学（深圳）、深圳北理莫斯科大学，2026年广东省教育考试院公示）、地方专项","春季分类考试体系全国最发达之一，普高与中职通道分得最清。"],
+["广西","华南","3+1+2","第四批 2021 启动 · 2024 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组平行志愿","对口升学 + 高职单招/分类","中职对口升学与高职分类考试并行。","民族预科、地方专项、定向医学生","少数民族考生多，预科与加分政策按当年文件核对。"],
+["海南","华南","3+3","第二批 2017 启动 · 2020 首考","900（转换分）","语数外 + 6 科选 3 科，原始分转换为标准分，总分 900","院校专业组平行志愿","高职分类考试 / 单独招生","面向中职与普高的高职分类招生，专科为主。","地方专项、定向培养、民族预科","全国唯一 900 分转换分，分数不能与外省直接比，看位次与标准分。"],
+["重庆","西南","3+1+2","第三批 2018 启动 · 2021 首考","750","语数外 + 物理/历史选一 + 四科选二","专业（类）+院校，本科专科各 96 个志愿","高职分类考试","中职与普高分类考试，文化+职业技能，含本科与专科计划。","地方专项、免费师范与医学生","直辖市中唯一专业+院校志愿模式；分类考试本科计划值得中职生关注。"],
+["四川","西南","3+1+2","第五批 2022 启动 · 2025 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组，本科批 45 个志愿","对口升学 + 高职单招","中职对口升学与高职单招规模大。","地方专项、民族预科、免费师范与医学生、藏区彝区定向","考生大省，民族地区定向与预科政策多，分清报考资格。"],
+["贵州","西南","3+1+2","第四批 2021 启动 · 2024 首考","750","语数外 + 物理/历史选一 + 四科选二","专业（类）+院校，96 个志愿","高职分类考试","中职与普高分类考试招生，专科为主。","地方专项、民族预科、定向培养","专业+院校无调剂；专项与预科覆盖面广。"],
+["云南","西南","3+1+2","第五批 2022 启动 · 2025 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组，本科批 40 个志愿（每组可填多个专业）","职教高考 / 三校生升学 + 高职单招","已建立职教高考制度，中职三校生文化+技能升学。","地方专项、民族预科、边境地区定向","民族与边境政策多，定向计划与资格条件逐项核对。"],
+["西藏","西南","传统","2024 启动改革 · 2027 首考新高考","750","2026 年：语数外 + 文综/理综；2027 年起 3+1+2","2026 年传统批次志愿；2027 年起院校+专业组（志愿数量以当年文件为准）","高职分类考试（文化素质+职业技能）逐步建立，以当年公布为准","职教升学通道以自治区当年文件为准。","区内/区外招生计划、民族预科、定向培养","2026 年是传统高考最后一年，2027 年首届新高考（西藏自治区教育考试院 2026 年 11 月政策解读），2027 届考生按 3+1+2 选科准备。"],
+["陕西","西北","3+1+2","第五批 2022 启动 · 2025 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组，本科批 45 个志愿","高职分类考试","中职与普高分类考试，文化+职业技能，专科为主。","地方专项、免费医学生、优师计划","高校资源强省，省内院校计划多。"],
+["甘肃","西北","3+1+2","第四批 2021 启动 · 2024 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组平行志愿","中职升学考试 + 高职分类考试","中职生文化+技能升学，高职分类面向普高与中职。","地方专项、民族预科、定向培养","农村与民族地区专项、定向计划值得重点看。"],
+["青海","西北","3+1+2","第五批 2022 启动 · 2025 首考","750","语数外 + 物理/历史选一 + 四科选二","专业（类）+院校，96 个志愿","高职单招 / 对口升学","中职对口与高职单招，专科为主。","民族预科、定向培养、地方专项","考生人数少，预科与定向政策占比高。"],
+["宁夏","西北","3+1+2","第五批 2022 启动 · 2025 首考","750","语数外 + 物理/历史选一 + 四科选二","院校专业组平行志愿","高职分类考试","中职与普高分类考试招生。","民族预科、地方专项、定向培养","回族考生预科与加分政策以当年文件为准。"],
+["新疆","西北","传统","2024 启动改革 · 2027 首考新高考","750","2026 年：语数外 + 文综/理综；2027 年起 3+1+2","2026 年传统批次志愿；2027 年起院校专业组志愿","中职对口 / 高职单招以当年公布为准","职教升学通道以自治区当年文件为准。","南疆单列计划、民族预科、定向培养、内高班衔接","2026 年传统高考最后一年；2027 年首届新高考 3+1+2（新招委办〔2026〕9号）；南疆单列、预科等政策是新疆特色，资格卡得细。"]
+];
+
+
+var PROV_LINKS={
+"北京":["北京教育考试院","https://www.bjeea.cn"],"天津":["天津市教育招生考试院（招考资讯网）","http://www.zhaokao.net"],
+"河北":["河北省教育考试院","http://www.hebeea.edu.cn"],"山西":["山西省招生考试管理中心（山西招生考试网）","http://www.sxkszx.cn"],
+"内蒙古":["内蒙古自治区教育招生考试中心","https://www.nm.zsks.cn"],"辽宁":["辽宁招生考试之窗","http://www.lnzsks.com"],
+"吉林":["吉林省教育考试院","http://www.jleea.com.cn"],"黑龙江":["黑龙江省招生考试信息港","https://www.lzk.hl.cn"],
+"上海":["上海市教育考试院（上海招考热线）","http://www.shmeea.edu.cn"],"江苏":["江苏省教育考试院","http://www.jseea.cn"],
+"浙江":["浙江省教育考试院","https://www.zjzs.net"],"安徽":["安徽省教育招生考试院","http://www.ahzsks.cn"],
+"福建":["福建省教育考试院","https://www.eeafj.cn"],"江西":["江西省教育考试院","http://www.jxeea.cn"],
+"山东":["山东省教育招生考试院","http://www.sdzk.cn"],"河南":["河南省教育考试院","https://www.haeea.cn"],
+"湖北":["湖北省教育考试院","http://www.hbea.edu.cn"],"湖南":["湖南省教育考试院（湖南招生考试信息港）","https://www.hneeb.cn"],
+"广东":["广东省教育考试院","https://eea.gd.gov.cn"],"广西":["广西壮族自治区招生考试院","https://www.gxeea.cn"],
+"海南":["海南省考试局","http://ea.hainan.gov.cn"],"重庆":["重庆市教育考试院","https://www.cqksy.cn"],
+"四川":["四川省教育考试院","https://www.sceea.cn"],"贵州":["贵州省招生考试院","http://zsksy.guizhou.gov.cn/"],
+"云南":["云南省招生考试院（云南招考频道）","https://www.ynzs.cn"],"西藏":["西藏自治区教育考试院","http://zsks.edu.xizang.gov.cn"],
+"陕西":["陕西省教育考试院","http://www.sneea.cn"],"甘肃":["甘肃省教育考试院","https://www.ganseea.cn"],
+"青海":["青海省教育招生考试院（青海省教育考试网）","http://www.qhjyks.com"],"宁夏":["宁夏教育考试院","https://www.nxjyks.cn"],
+"新疆":["新疆教育考试院","http://www.xjzk.gov.cn"]};
+var TERM_GLOSS=[
+["双培","学籍在北京的市属大学，前几年去清华、北大等在京名校上课，毕业证是市属大学的。只限北京考生，提前批填志愿。"],
+["外培","北京的市属大学和国外大学一起培养，先国内后国外。只限北京考生，外语要求高，国外费用另算。"],
+["农村专项","给农村户籍考生的单独名额。北京农村专项只限北京远郊区农村户籍；全国的叫国家、地方、高校专项。"],
+["综合评价","高考分加学校测试分合成总分录取，要提前报名参加校测。"],
+["三位一体","浙江的综合评价叫法：学业水平成绩、学校综合测试、高考成绩三部分合成。"],
+["春考","春季高考的简称，各省意思完全不同：上海是本科提前场，山东是中职生职教高考，天津是分类考试。"],
+["春季高考","各省意思不同，不能跨省套用，见本页春考辨析。"],
+["职教高考","中职生升本科专科的专门考试，文化课加专业技能。"],
+["对口升学","中职生按所学专业对口报考本科专科，就是职教高考的一种叫法。"],
+["技能高考","湖北中职生升学考试叫法，文化加技能。"],
+["3+证书","广东中职生升学：语文数学英语加一本职业技能证书。"],
+["单招","高职单独招生，高考前学校自己考试提前录取专科，录取后通常不能再参加高考录取。"],
+["自主招生","高职自主招生是高考前高职学校自己组织考试录取专科；本科自主招生已取消，变成强基计划。"],
+["分类考试","把普高生、中职生分开考试录取的办法，多通向高职专科，部分含本科。"],
+["提前招生","江苏等省普高生高考前提前录取高职专科的叫法。"],
+["依学考录取","广东普高生用学业水平考试成绩录取高职专科。"],
+["综合评价招生","山东普高生高考前录取高职专科叫高职综合评价招生；本科综合评价是高考分加校测，别混。"],
+["地方专项","本省省属大学专门招本省农村学生的名额。"],
+["国家专项","重点大学专门招脱贫地区学生的名额。"],
+["高校专项","重点大学专门招边远脱贫民族地区县以下农村学生的名额。"],
+["专项","单独拿出名额给特定人群，如农村、脱贫地区学生。"],
+["公费师范","免学费培养老师，毕业后到中小学任教服务年限。"],
+["优师","定向为中西部欠发达地区县中小学培养老师，毕业去定向县任教。"],
+["免费医学生","免学费培养医生，毕业到乡镇卫生院服务不少于6年。"],
+["公费农科","免学费培养农科人才，毕业回基层农业单位服务。"],
+["定向","毕业后到指定地区或单位工作，签协议有服务期。"],
+["民族预科","少数民族考生先读一年预科，合格后转入本科。"],
+["预科","先读一年预备课程再转入本科专业。"],
+["南疆单列","新疆南疆地区考生单独划线、单独计划录取的政策。"],
+["内高班","内地新疆高中班，在内地高中读书，高考有相应政策。"],
+["蒙授","蒙古语授课考生，考试科目和录取有专门安排。"],
+["三校生","职高、中专、技校学生合称。"],
+["技能拔尖","中职生技能大赛获奖或有高级工证书，可免试或优先录取。"],
+["京津冀职教园区","北京在京津冀职教园区办学的项目，在哪个校区上课、毕业证发哪所学校，看招生章程。"],
+["中外合作","国内大学和国外大学合作办专业，学费较高，报考前查教育部监管平台审批。"],
+["职业本科","职业教育本科，读4年拿本科文凭，偏技能应用。"],
+["贯通","中职、专科、本科几个阶段连读，中间有转段考试。"]
+];
+function glossFor(p){
+  var text=p[7]+" "+p[8]+" "+p[9]+" "+p[10]; var seen={}; var out=[];
+  TERM_GLOSS.forEach(function(t){ if(text.indexOf(t[0])!==-1 && !seen[t[0]]){seen[t[0]]=1; out.push('<li><b>'+esc(t[0])+'：</b>'+esc(t[1])+'</li>');} });
+  return out.length?'<div class="gloss"><b>本省出现的名称，逐个解释：</b><ul>'+out.join("")+'</ul></div>':'';
+}
+
+var QUIZ={
+top:"<strong>优先顺序：</strong>普通高考冲刺 → 强基计划（4 月报名、限报一所，适合喜欢基础学科）→ 综合评价/三位一体（提前报名参加校测）→ 港澳高校申请（英语好、预算够）。<br><strong>提醒：</strong>强基与综评都要提前准备材料与校测，别等出分才想起来；选科须满足目标专业要求，理工医普遍要物理+化学。",
+mid:"<strong>优先顺序：</strong>普通高考为主 → 综合评价（校测能补一点分差）→ 提前批定向（公费师范、免费医学生，愿意回基层的优先考虑）→ 地方专项（农村户籍先核资格）。<br><strong>提醒：</strong>志愿梯度比学校名气重要，院校专业组省份注意组内调剂范围，专业+院校省份把保底志愿填足。",
+low:"<strong>优先顺序：</strong>先评估本科线差距 → 高职单招/分类考试/提前招生提前锁定好专科（好专业优先于学校名气）→ 夏季高考专科批兜底 → 入学后专升本通道提前了解。<br><strong>提醒：</strong>单招录取后一般不能再参加夏季高考录取，确认前想清楚；山东普高生走高职综合评价招生，不是春季高考。",
+voc:"<strong>优先顺序：</strong>本省职教高考/春季高考/对口升学（冲本科）→ 高职分类考试/单招（保专科）→ 技能大赛获奖的技能拔尖通道。<br><strong>提醒：</strong>专业类别报名时就锁定方向，结合中职所学专业选；只能报本省院校，提前查本省类别与对应专业表。",
+art:"<strong>优先顺序：</strong>艺术类走省级统考+高考文化课；体育生分清体育专业、体育单招（需二级运动员）、高水平运动队三条路；招飞、军警提前批符合身体条件的也可考虑。<br><strong>提醒：</strong>艺体文化课要求逐年提高，专业与文化要两手抓；统考类别与可报专业必须对应。",
+rural:"<strong>优先顺序：</strong>先核三大专项资格（户籍、学籍、实际就读）→ 国家/地方/高校专项单列计划 → 定向培养（师范、医学生回基层）→ 普通高考正常填报。<br><strong>提醒：</strong>专项资格须提前申请、审核、公示，不是出分后自动享受；把父母户籍、学籍年限等条件逐项对文件。"
+};
+
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+document.getElementById("pathList").innerHTML=PATHS.map(function(p,i){
+  var links=(p[10]||[]).map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a> — '+esc(l[2])+'</li>'}).join("");
+  return '<details class="path" id="path-'+i+'" tabindex="-1"'+(i===0?" open":"")+'><summary><span>'+(i+1)+'. '+esc(p[0])+' <span class="tag red">'+esc(p[1])+'</span></span></summary><div class="pathbody">'+
+  '<div class="meta-row"><span class="meta-pill"><b>提前准备：</b>'+esc(p[8])+'</span><span class="meta-pill"><b>大概花费：</b>'+esc(p[9])+'</span></div><dl>'+
+  '<dt>①这是什么</dt><dd>'+esc(p[2])+'</dd><dt>②谁能报</dt><dd>'+esc(p[3])+'</dd><dt>③如何招生</dt><dd>'+esc(p[4])+'</dd><dt>④需要准备啥</dt><dd>'+esc(p[5])+'</dd><dt>⑤适合谁</dt><dd>'+esc(p[6])+'</dd><dt>⑥常见坑</dt><dd>'+esc(p[7])+'</dd></dl>'+
+  '<div class="gloss" data-no-linkify="1"><b>官方文件 / 入口（点进去看原文）：</b><ul>'+links+'</ul><p style="margin:6px 0 0;color:var(--muted)">链接均为当年官方文件或注明发布时间的文件；标「入口」的是报名/查询系统。每年到对应月份发布当年简章，以当年公告为准。</p></div></div></details>';
+}).join("");
+
+var mode="all",region="all";
+function render(){
+  var q=document.getElementById("q").value.trim();
+  var list=PROVS.filter(function(p){
+    if(mode!=="all"&&p[2]!==mode)return false;
+    if(region!=="all"&&p[1]!==region)return false;
+    if(q&&p.join(" ").indexOf(q)===-1)return false;
+    return true;
+  });
+  document.getElementById("count").textContent="共 "+list.length+" 个省份，点卡片看详情。";
+  document.getElementById("provGrid").innerHTML=list.map(function(p){
+    var cls=p[2]==="3+3"?"m33":(p[2]==="传统"?"trad":"");
+    return '<button class="prov '+cls+'" data-name="'+p[0]+'"><b>'+p[0]+'</b><small>'+p[1]+' · '+p[3]+'</small><span class="tag '+(p[2]==="3+3"?"red":p[2]==="传统"?"amber":"blue")+'">'+p[2]+'</span><span class="tag">总分 '+p[4]+'</span><div class="meta">'+esc(p[7])+'</div></button>';
+  }).join("")||'<p>没有符合条件的省份，换个关键词试试。</p>';
+  Array.prototype.forEach.call(document.querySelectorAll(".prov"),function(el){
+    el.addEventListener("click",function(){openProv(el.getAttribute("data-name"))});
+  });
+}
+function openProv(name){
+  var p=PROVS.filter(function(x){return x[0]===name})[0]; if(!p)return;
+  document.getElementById("sheet").innerHTML='<button class="close" id="closeBtn" aria-label="关闭">✕</button>'+
+  '<span class="tag '+(p[2]==="3+3"?"red":p[2]==="传统"?"amber":"blue")+'">'+p[2]+' 模式</span><span class="tag">'+p[1]+'</span><span class="tag">总分 '+p[4]+'</span>'+
+  '<h3>'+p[0]+'高考政策</h3><p style="color:var(--muted);margin:0">'+p[3]+'</p>'+
+  '<dl class="kv"><dt>考试科目</dt><dd>'+esc(p[5])+'</dd><dt>志愿填法</dt><dd>'+esc(p[6])+'</dd>'+
+  '<dt>春考 / 职教</dt><dd><strong>'+esc(p[7])+'。</strong>'+esc(p[8])+'</dd>'+
+  '<dt>特色通道</dt><dd>'+esc(p[9])+'</dd><dt>本省提醒</dt><dd>'+esc(p[10])+'</dd></dl>'+
+  glossFor(p)+'<div class="gloss"><b>官方入口：</b><a href="'+PROV_LINKS[p[0]][1]+'" target="_blank" rel="noopener">'+PROV_LINKS[p[0]][0]+'官网</a> — 点进去看本省高考报名、招生计划、志愿填报和录取通知，每年以当年公告为准。</div>'+'<p class="note">全国通用通道（强基、综合评价、艺体、专项、定向、港澳等）在'+p[0]+'同样按国家与本省当年规则执行，见本页「全国途径」。招生计划与资格细则以'+p[0]+'教育考试院当年文件为准。</p>';
+  linkifyBlocks(document.getElementById("sheet"));
+  document.getElementById("overlay").classList.add("show");
+  document.getElementById("closeBtn").addEventListener("click",closeSheet);
+}
+function closeSheet(){document.getElementById("overlay").classList.remove("show")}
+document.getElementById("overlay").addEventListener("click",function(e){if(e.target===this)closeSheet()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+document.getElementById("q").addEventListener("input",render);
+function chips(id,attr,set){
+  Array.prototype.forEach.call(document.querySelectorAll("#"+id+" .chip"),function(el){
+    el.addEventListener("click",function(){
+      Array.prototype.forEach.call(document.querySelectorAll("#"+id+" .chip"),function(x){x.classList.remove("on")});
+      el.classList.add("on"); set(el.getAttribute(attr)); render();
+    });
+  });
+}
+chips("modeChips","data-m",function(v){mode=v});
+chips("regionChips","data-r",function(v){region=v});
+Array.prototype.forEach.call(document.querySelectorAll("[data-q]"),function(el){
+  el.addEventListener("click",function(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-q]"),function(x){x.classList.remove("on")});
+    el.classList.add("on");
+    document.getElementById("quizOut").innerHTML=QUIZ[el.getAttribute("data-q")];
+    linkifyBlocks(document.getElementById("quizOut"));
+  });
+});
+var DICT=[
+["教育考试院","每个省负责高考报名、考试、填志愿、录取的官方机构。所有正式通知以它为准。","山东考生看山东省教育招生考试院官网，其他省在本页31省里点本省链接。"],
+["阳光高考平台","教育部办的高考信息网站，查政策、学校、招生章程、公示名单。网址 gaokao.chsi.com.cn。","强基、专项、保送公示都先在这里找入口。"],
+["招生简章 / 招生章程","学校公布的报名说明书，写谁能报、怎么考、怎么录取、学费多少。报考前逐字看。","北外综合评价简章写明3月报名、面试50分、高考占70%。"],
+["招生计划","学校今年在你省招多少人。没有计划的专业填了也录不了。","某大学在山东计算机类招20人，就是只有20个名额。"],
+["学籍","你在学校正式登记的学生身份。专项、免费医学生常要求户籍所在县高中连续3年学籍并实际就读。","高一在县城高中、连续读3年，才算连续3年学籍。"],
+["户籍 / 户口","户口登记地。农村专项、地方专项看户籍是不是农村、在不在实施区域。","户口在县城城镇，通常不符合农村专项。"],
+["应届生 / 往届生 / 社会考生","应届是今年毕业，往届是以前毕业，社会考生是不在学校读书、自己报名的人。","复读一年再考，就是往届生。"],
+["普高 / 中职 / 职高 / 中专 / 技校","普高是普通高中；中职包括职业高中、中等专业学校、技工学校，学一门职业技能。","普高走夏季高考，中职走职教高考或对口升学。"],
+["三校生","职高、中专、技校学生的合称。","江西三校生对口升学，就是给这三类学生的。"],
+["专科 / 高职 / 本科 / 职业本科","专科读3年左右，高职是高等职业学校也是专科层次；本科读4年左右；职业本科是职业教育本科，读4年拿本科文凭。","考不上本科先读高职专科，以后还能专升本。"],
+["选科","新高考自己选考试科目。选什么科目决定能报什么专业。","想学临床医学，通常要选物理和化学。"],
+["3+3","语文数学外语3门必考，再从物理化学生物政治历史地理等科目里任选3门。北京上海浙江天津山东海南用。","小明选物理化学地理，就是3+3的一种组合。"],
+["3+1+2","语文数学外语3门，物理和历史必须选1门，再从化学政治生物地理选2门。多数省用。","小红选历史加政治地理，属于历史类。"],
+["物理类 / 历史类","3+1+2省份按首选科目分两条线划线录取，物理类和历史类不能混报志愿。","物理类本科线和历史类本科线是两个不同的分数。"],
+["学业水平考试 / 合格考 / 等级考","合格考是证明这门课学过达到基本要求，考合格或不合格；等级考是选考科目计入高考总分的那次考试。","浙江外语和选考科目可考两次取高分。"],
+["等级赋分","选考科目不直接用卷面分，而是按你在全省的排名换算成分数，避免选难科目吃亏。","小明化学卷面72分，全省排名靠前，赋分后可能变成85分计入总分。"],
+["一段线 / 二段线 / 本科线 / 专科线","一段线大致是本科录取资格线，二段线大致是专科资格线，各省叫法不同。过线只是有资格填对应志愿，不保证录取。","山东一段线假定443分，小明450分能填本科志愿，但好学校仍要更高分。"],
+["特殊类型招生控制线（特招线）","强基、军校、招飞等特殊招生常用的更高分数线，大致相当于过去的一本线。","军校要求成绩达到特招线或一本线左右。"],
+["位次","你的分数在全省排第几名。填志愿看位次比看分数更准，因为每年题难易不同。","今年600分排1万名，去年610分也排1万名，参考去年1万名能上的学校。"],
+["投档线 / 录取线","投档线是学校把考生档案提走的最低分；录取线是最后被录取考生的最低分。","某校投档线580分，最后录取最低分582分。"],
+["平行志愿","同一批次填很多志愿，系统按分数从高到低、按你填的顺序从第一个往下查，查到有空位的就投档，投了就停。","小明第1志愿满了，系统查第2个，第2个有空位就投第2个，不再看后面。"],
+["院校专业组","一所学校按选科要求拆成几个组，一个组是一个志愿，组里再填几个专业。多数省用。","某大学物理化学组里有计算机、电子信息，历史组里有汉语言文学。"],
+["专业（类）+学校","一个具体专业加一所学校就是一个志愿。山东、浙江、河北、辽宁、重庆、贵州、青海等用。","山东大学-计算机类是一个志愿，山东大学-临床医学是另一个志愿。"],
+["服从调剂","填院校专业组时勾选后，组里填的专业都满了，学校可以把你调到组里其他没招满的专业。","报了计算机没录上，服从调剂可能被调到材料类；不服从可能退档。"],
+["提前批 / 普通批","提前批在普通批之前录取，军校警校、公费师范、专项等常在这里；没录上不影响普通批，录上了不能再参加普通批。","小明提前批没录上，还能正常填普通批本科志愿。"],
+["征集志愿","一批次录取后还有学校没招满，考试院公布剩余名额，没被录取的人再填一次志愿。","小明滑档后，征集志愿里还有一所本科院校剩3个名额，他可以再报。"],
+["滑档","分数够填志愿，但填的志愿全部没录上，掉到下一批次或没学上。","小明96个志愿全填名校热门专业，分数不够，全部落空就是滑档。"],
+["退档","档案被学校提走后又被退回来，常见原因是不服从调剂、体检不合格、单科成绩不够。","小明被某校提档，专业都满了又不服从调剂，被退档，本批次只能等征集志愿。"],
+["冲稳保","填志愿梯度：前面填比自己位次高一点的冲一冲，中间填差不多的稳一稳，最后填明显低于自己的保底。","山东96个志愿可前30个冲、中间40个稳、最后26个保。"],
+["志愿梯度 / 线差","梯度是志愿之间拉开差距；线差是你的分数减去分数线，用来和往年比较。","今年过一段线50分，参考往年过线50分左右学校的录取情况。"],
+["同分排序","分数相同时按语文、数学、外语等单科顺序排先后，各省规则不同。","两人都是600分，语文高的人排前面先投档。"],
+["校考 / 统考 / 校测","统考是全省统一专业考试；校考是学校自己组织的专业考试；校测是综合评价、强基里学校的测试。","美术生先参加省统考，少数学校再校考。"],
+["初审 / 公示","初审是学校先看材料决定谁能参加测试；公示是把名单公开几天接受监督，有问题可举报。","北外5月中下旬公示初审通过名单。"],
+["政审 / 政治考核","军校警校招飞审查本人和家庭政治背景、有无违法犯罪等。","报考军校要填政治考核表，由兵役机关和公安机关考核。"],
+["体检","高考体检查视力、色觉、身高等，某些专业对身体有要求。","色盲不能报临床医学等专业，填志愿前看体检结论。"],
+["综合素质评价档案","高中记录品德、学业、身心健康、社会实践等情况的档案，综合评价招生会参考。","参加志愿服务、研究性学习都记在档案里。"],
+["大类招生 / 专业类","几个相近专业打包招生，入学一两年后再分具体专业。","计算机类入学后可能分到计算机科学、软件工程等方向。"],
+["转专业","入学后换专业，有成绩和名额限制，强基、定向、艺体等通常不能随便转。","想靠转专业进热门专业不保险，填志愿时先选能接受的专业。"],
+["定向 / 委培","毕业后到指定地区或单位工作。定向生签协议，有服务期。","免费医学生毕业后到乡镇卫生院服务不少于6年。"],
+["服务期 / 违约","定向培养毕业后必须工作的年限；不去要退费、赔偿并记诚信档案。","公费师范生服务6年，中途违约要退还费用。"],
+["预科","先读一年预科课程，合格后转入本科。民族预科常见。","预科一年后按成绩分到本科专业。"],
+["加分 / 照顾政策","少数民族、烈士子女等按政策加分或优先录取，逐年收紧，以当年文件为准。","加分后投档，但学校录取时可能看裸分，各校章程写明。"],
+["随迁子女异地高考","父母在外地工作，孩子在当地读书并参加高考，各省对居住证、社保、学籍年限有要求。","父母在广东打工，孩子在广东读高中，满足条件可在广东高考。"],
+["复读","高考没考好再读一年高三。部分特殊计划只招应届生，复读前先查。","强基、军校对往届生规定各校各省不同。"],
+["985 / 211 / 双一流","过去重点大学的称号。985、211名单已固定，现在官方说法是双一流建设高校。","选学校别只看称号，看专业、城市和就业。"],
+["公办 / 民办 / 独立学院","公办学费低，民办学费高；独立学院是民办性质的本科院校。毕业证都是国家承认的，但学费差距大。","公办本科一年几千元，民办可能一两万元以上。"],
+["学费 / 住宿费 / 助学贷款 / 助学金 / 绿色通道","助学贷款是先借钱交学费毕业后还；助学金给困难学生不用还；绿色通道是先入学后补交费手续。","家里暂时拿不出学费，先走绿色通道，不要放弃入学。"],
+["专升本 / 考研 / 保研","专升本是专科升本科；考研是本科毕业考研究生；保研是优秀本科生免试推荐读研究生。","专科生大三参加专升本考试，考上再读2年本科。"],
+["订单班 / 现代学徒制","学校和企业合作培养，毕业后到合作企业工作。","订单班学生实习和就业多在合作企业，签约前看清工资和地点。"],
+["技能拔尖人才免试","中职生在技能大赛获奖或有高级工证书，可免试或优先录取高职。","省技能大赛一等奖的中职生，可能免试读对口高职专业。"],
+["外语口试 / 听力","外语听说测试，部分语言专业要求口试合格。","报英语专业可能要求外语口试成绩。"],
+["物化绑定","理工医很多专业要求同时选物理和化学，只选物理不选化学也报不了。","想学计算机、临床医学，选科时物理化学一起选更稳妥。"],
+["艺体","艺术类和体育类的合称。艺考走省级统考加高考文化课；体育分体育统招、体育单招、高水平运动队三条路。点本页对应条目看细节。","美术生、音乐生走艺考；有二级运动员证书的走体育单招。"],
+["专项","单独拿出名额给特定人群的招生计划，最常见的是农村和脱贫地区三大专项：国家专项、地方专项、高校专项。都要提前申报资格、审核公示。","农村孩子先查自己县在不在实施区域，再分别看国家、地方、高校专项。"],
+["农村专项","给农村户籍考生的单独名额。全国层面分国家专项、地方专项、高校专项；北京另有只限远郊区农村户籍的农村专项。","外省农村考生看三大专项，北京远郊农村考生看北京农村专项。"],
+["强基计划","39所试点名校选拔喜欢数学、物理、化学、生物、历史、哲学、古文字等基础学科的学生，本科和研究生衔接培养。每年4月在阳光高考平台报名、限报一所，高考后参加校考，综合成绩中高考成绩占比不低于85%。","小明喜欢物理，4月报了山东大学强基计划，高考后参加校考；没录取不影响后面普通批志愿。"],
+["综合评价","不只看高考分，还把学校测试（校测）、学业水平成绩、综合素质材料按比例合成总分录取。浙江叫三位一体，上海有综合评价批次，山东、江苏、广东、北京等地都有学校开展，必须提前报名参加校测。","北外2026年综合评价：高考实考分占70%、能力测试占30%，3月21日至4月26日报名。"],
+["三位一体","浙江省综合评价的叫法：学业水平考试成绩、学校综合测试成绩、高考成绩三部分按比例合成总分录取。","浙江考生报浙江大学三位一体，要提前报名、参加学校综合测试，不能等出分再报。"],
+["高职单招","高职单独招生、自主招生的统称：高考前由高职学校自己组织考试、提前录取专科。各省叫法不同，如北京高职自主招生、江苏高职提前招生、广东依学考录取、山东高职综合评价招生。被正式录取后通常不能再参加当年普通高考录取。","小刚本科希望不大，3月参加高职单招锁定一所好专科的护理专业，确认录取后不再参加6月高考录取。"],
+["双培计划","北京专属：学籍在北京市属高校，前几年到在京中央高校上课学习，后回市属高校完成学业，毕业证发市属高校的。只限北京考生，本科提前批普通类B段填志愿，按报名所在区投放计划。","首都师范大学双培学生到北京师范大学等合作校学习，毕业证是首都师范大学的，不是合作校的。"],
+["外培计划","北京专属：市属高校和境外高校一起培养，先国内后国外分段学习，只限北京考生，外语要求高。注意2026年北京市属院校未安排外培计划招生，是否恢复以当年招生计划为准。","2025年北京第二外国语学院外培要求外语120分及以上；2026年没有外培计划，不能填报。"],
+["国家专项计划","重点大学拿出名额专门招收脱贫地区学生，单独填志愿、单独录取。不要求农村户口，但要求实施区域连续3年户籍和3年学籍。","小红户籍学籍都在国家专项实施县，高考后填国家专项志愿冲省外重点大学。"],
+["地方专项计划","本省省属重点高校拿出名额专门招本省农村学生，实施区域和学校名单由本省公布。","山东农村考生看山东省教育招生考试院当年地方专项通知，确认自己县在不在实施区域。"],
+["高校专项计划","95所重点高校专门招边远、脱贫、民族等地区县以下农村学生。2026年起不再由高校组织报名和校测，改由省级统一审核资格，按高考成绩和志愿录取，录取分数不低于特殊类型招生控制分数线。","小明符合高校专项资格，省级审核通过后，高考出分填高校专项志愿，不用再去学校参加校测。"],
+["保送生","不用参加高考录取、直接被大学录取的极少数人，只有四类：学科奥林匹克竞赛国家集训队成员、16所外国语中学推荐的优秀学生、公安英烈子女、退役运动员。","济南外国语学校推荐的优秀学生可参加外语类保送；普通高中学生没有保送资格。"],
+["少年班","招年龄小、数理天赋特别突出的学生提前进大学，共3所：中国科学技术大学、西安交通大学、东南大学。年龄年级卡得很严。","初三学生数理远超同龄人，可关注中科大少年班简章；普通孩子不必为少年班打乱学习节奏。"],
+["艺考","艺术类招生：美术与设计、音乐、舞蹈、表（导）演、播音与主持、书法先参加省级统考，少数学校专业另有校考，再结合高考文化课录取。文化课要求不低。","美术生冬季参加省统考，6月考文化课，填志愿时按综合分录取。"],
+["体育单招","有二级（含）以上运动员等级证书的人，单独考文化课（语文数学政治英语）和体育专项，录取运动训练、武术与民族传统体育专业。最多报2所学校。","有二级运动员证书的小强，12月在体育单招系统报名，3月考文化课。"],
+["高水平运动队","大学招收体育水平很高的学生，须有一级运动员（含）以上证书，专业测试全国统考，文化课用高考成绩，入学后代表学校参加比赛。","一级运动员小丽参加专业测试全国统考，高考成绩达到学校要求后被录取。"],
+["招飞","招收飞行学员：空军、海军是军校飞行员，民航是普通大学飞行技术专业。身体、视力、成绩、政治考核都有硬标准，高三上学期就开始报名选拔。","想当民航飞行员，高三秋天在中国民用航空招飞信息系统报名，先过体检再参加高考。"],
+["军校 / 警校","军队院校、公安院校公安专业在提前批录取，要过政治考核、面试、体检、体能测试。警校毕业还要参加公安机关考试录用才能入警，不是毕业自动当警察。","小军高考后填军校提前批志愿，参加政审体检；没录上不影响普通批。"],
+["公费师范生","国家或地方出钱培养师范生，免学费住宿费、发生活补助，毕业后到中小学当老师并服务一定年限。国家公费师范生由6所教育部直属师范大学招生，实行本科4年加教育硕士2年本研衔接。","小芳考上西南大学公费师范生，毕业后回生源省中小学任教6年以上。"],
+["优师计划","为脱贫县和陆地边境县中小学定向培养老师，属于公费师范生的一种，毕业后到定向县学校任教不少于6年。国家优师由6所部属师范大学承担，地方优师由地方师范院校承担。","小王报地方优师，录取后签协议，毕业回定向县中学教书。"],
+["免费医学生","农村订单定向免费医学生：国家出钱培养，免学费住宿费、补助生活费，毕业后参加住院医师规范化培训，完成后到乡镇卫生院等基层医疗机构服务6年以上。","农村考生小李报免费医学生，毕业后回定向县乡镇卫生院工作。"],
+["中外合作办学","国内大学和国外大学合作办专业或学院，高考录取、在国内上课，部分课程外教授课或到国外学习。报考前在教育部中外合作办学监管平台查项目是否经审批，学费通常每年数万元。","小明报某大学中外合作专业前，先在监管平台查到批准信息，再填志愿。"],
+["春季高考 / 职教高考","中职生升本科、专科的专门考试，各省叫法不同：山东春季高考、江苏中职职教高考、湖北技能高考、广东3+证书。注意上海春招是普高生的本科提前场，完全不是一回事。","山东中职生参加春季高考选护理类别；上海普高生参加春招冲应用型本科。"],
+["专升本","专科生在大三时参加本省专升本考试，考上后到本科学校再读2年左右，拿全日制本科毕业证。只能报本省本科院校，专业对口限制多。","小刚先读高职专科护理，大三参加专升本考试升入本科。"],
+["贯通培养","几个阶段连起来读，如中职3年加高职2年拿专科、中职3年加本科4年拿本科。中间有转段考试，合格才能进入下一阶段，不等于直升。","中考后报3+4贯通培养，转段考试合格才能进入本科阶段。"]
+];
+
+function renderDict(){
+  var q=document.getElementById("dictQ").value.trim();
+  var list=DICT.filter(function(d){return !q||(d[0]+" "+d[1]+" "+d[2]).indexOf(q)!==-1});
+  document.getElementById("dictCount").textContent="共 "+list.length+" 个词条。";
+  document.getElementById("dictGrid").innerHTML=list.map(function(d){
+    return '<div class="term" id="term-'+DICT.indexOf(d)+'" tabindex="-1"><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p><div class="ex">例子：'+esc(d[2])+'</div></div>';
+  }).join("")||'<p>没找到这个词，换个说法搜，或者看上面每条途径的详细解释。</p>';
+}
+document.getElementById("dictQ").addEventListener("input",renderDict);
+
+/* ===== 名词站内链接：正文名词 -> 对应条目/词条 ===== */
+function dictTarget(name){for(var i=0;i<DICT.length;i++){if(DICT[i][0]===name)return "term-"+i}return null}
+var TERM_LINKS=[];
+(function(){
+  var P=function(alias,i){TERM_LINKS.push([alias,"path-"+i])};
+  var D=function(alias,name){var t=dictTarget(name||alias);if(t)TERM_LINKS.push([alias,t])};
+  // 升学途径（长词优先，排序时处理）
+  P("上海春季考试招生",3);P("上海春招",3);P("上海春考",3);P("天津分类考试",3);
+  P("高职综合评价招生",1);P("高职自主招生",1);P("高职单独招生",1);P("高职单招保底",1);P("高职单招",1);
+  P("高职分类考试",1);P("高职提前招生",1);P("依学考录取",1);P("依学考",1);P("单独招生",1);P("自主招生",1);P("单招",1);P("提前招生",1);P("分类考试",1);
+  P("中职职教高考",2);P("春季高考",2);P("职教高考",2);P("对口升学",2);P("技能高考",2);P("3+证书",2);P("春考",2);
+  P("双培计划",4);P("双培",4);P("外培计划",5);P("外培",5);P("北京农村专项",6);
+  P("综合评价招生",7);P("综合评价",7);P("三位一体",7);
+  P("国家专项计划",8);P("国家专项",8);P("地方专项计划",9);P("地方专项",9);P("高校专项计划",10);P("高校专项",10);
+  P("强基计划",11);P("强基",11);P("保送生",12);P("保送",12);
+  P("少年班",13);P("英才班",13);P("数学英才班",13);P("物理卓越计划",13);
+  P("艺术类招生",14);P("艺考",14);P("艺术类",14);P("高水平艺术团",14);
+  P("体育类专业招生",15);P("体育统招",15);P("体育类",15);P("体育单招",16);P("高水平运动队",17);
+  P("招飞",18);P("军校",19);P("警校",19);
+  P("公费师范生",20);P("公费师范",20);P("优师计划",21);P("优师专项",21);P("优师",21);
+  P("农村订单定向免费医学生",22);P("免费医学定向生",22);P("免费医学生",22);
+  P("公费农科生",23);P("公费农科",23);P("地方定向培养",23);P("定向培养",23);
+  P("民族班",24);P("预科班",24);P("民族预科",24);P("预科",24);
+  P("华侨港澳台联考",26);P("港澳台联考",26);P("联考",26);P("港澳高校",25);P("港澳",25);
+  P("中外合作办学",27);P("中外合作",27);P("出国留学",28);P("贯通培养",29);P("贯通",29);
+  P("专升本",30);P("成人高考",31);P("自学考试",31);P("开放大学",31);P("自考",31);
+  P("普通高考",0);P("夏季高考",0);
+  // 术语词典
+  D("艺体生","艺体");D("艺体");D("三大专项","专项");D("农村专项");D("专项");
+  D("教育考试院");D("阳光高考平台");D("招生简章","招生简章 / 招生章程");D("招生章程","招生简章 / 招生章程");
+  D("招生计划");D("学籍");D("户籍");D("应届生","应届生 / 往届生 / 社会考生");D("往届生","应届生 / 往届生 / 社会考生");D("社会考生","应届生 / 往届生 / 社会考生");
+  D("普高生","普高 / 中职 / 职高 / 中专 / 技校");D("中职生","普高 / 中职 / 职高 / 中专 / 技校");D("普高","普高 / 中职 / 职高 / 中专 / 技校");D("中职","普高 / 中职 / 职高 / 中专 / 技校");D("职高","普高 / 中职 / 职高 / 中专 / 技校");D("中专","普高 / 中职 / 职高 / 中专 / 技校");D("技校","普高 / 中职 / 职高 / 中专 / 技校");
+  D("三校生");D("职业本科","专科 / 高职 / 本科 / 职业本科");
+  D("学业水平考试","学业水平考试 / 合格考 / 等级考");D("合格考","学业水平考试 / 合格考 / 等级考");D("等级考","学业水平考试 / 合格考 / 等级考");
+  D("选科");D("3+3");D("3+1+2");D("物理类","物理类 / 历史类");D("历史类","物理类 / 历史类");
+  D("等级赋分");D("赋分","等级赋分");
+  D("一段线","一段线 / 二段线 / 本科线 / 专科线");D("二段线","一段线 / 二段线 / 本科线 / 专科线");D("本科线","一段线 / 二段线 / 本科线 / 专科线");D("专科线","一段线 / 二段线 / 本科线 / 专科线");
+  D("特殊类型招生控制线","特殊类型招生控制线（特招线）");D("特招线","特殊类型招生控制线（特招线）");
+  D("位次");D("投档线","投档线 / 录取线");D("录取线","投档线 / 录取线");D("平行志愿");
+  D("院校专业组");D("专业组","院校专业组");D("专业（类）+学校");D("专业（类）+院校","专业（类）+学校");D("专业+院校","专业（类）+学校");
+  D("服从调剂");D("调剂","服从调剂");D("提前批","提前批 / 普通批");D("普通批","提前批 / 普通批");D("常规批","提前批 / 普通批");
+  D("征集志愿");D("滑档");D("退档");D("冲稳保");D("志愿梯度","志愿梯度 / 线差");D("线差","志愿梯度 / 线差");D("同分排序");
+  D("校考","校考 / 统考 / 校测");D("统考","校考 / 统考 / 校测");D("校测","校考 / 统考 / 校测");
+  D("初审","初审 / 公示");D("公示","初审 / 公示");D("政治考核","政审 / 政治考核");D("政审","政审 / 政治考核");D("体检");
+  D("综合素质评价档案");D("大类招生","大类招生 / 专业类");D("转专业");
+  D("定向","定向 / 委培");D("服务期","服务期 / 违约");D("违约","服务期 / 违约");D("加分","加分 / 照顾政策");
+  D("随迁子女异地高考");D("异地高考","随迁子女异地高考");D("复读");D("双一流");
+  D("独立学院","公办 / 民办 / 独立学院");D("助学贷款","学费 / 住宿费 / 助学贷款 / 助学金 / 绿色通道");D("助学金","学费 / 住宿费 / 助学贷款 / 助学金 / 绿色通道");D("绿色通道","学费 / 住宿费 / 助学贷款 / 助学金 / 绿色通道");
+  D("考研","专升本 / 考研 / 保研");D("保研","专升本 / 考研 / 保研");D("订单班","订单班 / 现代学徒制");D("现代学徒制","订单班 / 现代学徒制");
+  D("技能拔尖人才免试");D("技能拔尖","技能拔尖人才免试");D("外语口试","外语口试 / 听力");D("物化绑定");
+  TERM_LINKS.sort(function(a,b){return b[0].length-a[0].length});
+})();
+function linkifyTextNode(node,excludeId){
+  var text=node.nodeValue; if(!text||text.length<2)return;
+  var frag=document.createDocumentFragment(); var rest=text; var changed=false;
+  while(rest.length){
+    var best=null,bestIdx=-1;
+    for(var i=0;i<TERM_LINKS.length;i++){
+      var alias=TERM_LINKS[i][0],target=TERM_LINKS[i][1];
+      if(target===excludeId)continue;
+      var idx=rest.indexOf(alias); if(idx===-1)continue;
+      if(bestIdx===-1||idx<bestIdx||(idx===bestIdx&&alias.length>best[0].length)){best=TERM_LINKS[i];bestIdx=idx;if(idx===0&&alias.length>=6)break;}
+    }
+    if(!best){frag.appendChild(document.createTextNode(rest));break;}
+    if(bestIdx>0)frag.appendChild(document.createTextNode(rest.slice(0,bestIdx)));
+    var a=document.createElement("a");
+    a.href="#"+best[1];a.className="term-link";a.setAttribute("data-target",best[1]);
+    a.title="点开看「"+best[0]+"」的详细解释";a.textContent=best[0];
+    frag.appendChild(a);changed=true;
+    rest=rest.slice(bestIdx+best[0].length);
+  }
+  if(changed)node.parentNode.replaceChild(frag,node);
+}
+function linkifyBlock(block,excludeId){
+  var walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT,null,false);
+  var nodes=[];var n;
+  while(n=walker.nextNode()){
+    var el=n.parentElement;var skip=false;
+    while(el&&el!==block){
+      var tag=el.tagName;
+      if(tag==="A"||tag==="BUTTON"||tag==="SUMMARY"||tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA"||el.hasAttribute("data-no-linkify")||el.classList.contains("tag")||el.classList.contains("meta-row")){skip=true;break;}
+      el=el.parentElement;
+    }
+    if(!skip)nodes.push(n);
+  }
+  nodes.forEach(function(node){if(node.parentNode)linkifyTextNode(node,excludeId)});
+}
+function linkifyBlocks(root,excludeId){
+  if(!root)return;
+  var blocks=root.querySelectorAll("p,li,td,h3,dd,.alert,.checklist,.ex");
+  if(!blocks.length){linkifyBlock(root,excludeId);return;}
+  Array.prototype.forEach.call(blocks,function(b){
+    // 跳过嵌套块，避免重复处理同一段文字
+    var anc=b.parentElement,nested=false;
+    while(anc&&anc!==root){if(/^(P|LI|TD|H3|DD)$/.test(anc.tagName)){nested=true;break;}anc=anc.parentElement;}
+    if(!nested)linkifyBlock(b,excludeId);
+  });
+}
+var returnStack=[];
+function updateReturnBtn(){
+  var btn=document.getElementById("returnBtn");
+  if(btn)btn.classList.toggle("show",returnStack.length>0);
+}
+function gotoTarget(id,remember){
+  var el=document.getElementById(id);
+  if(!el&&id.indexOf("term-")===0){ // 词条被搜索过滤掉了，先清空搜索
+    document.getElementById("dictQ").value="";renderDict();el=document.getElementById(id);
+  }
+  if(!el)return;
+  if(remember){
+    var overlay=document.getElementById("overlay");
+    var inSheet=overlay.classList.contains("show");
+    returnStack.push({
+      y:window.pageYOffset||document.documentElement.scrollTop||0,
+      sheetHtml:inSheet?document.getElementById("sheet").innerHTML:null,
+      sheetTop:inSheet?document.getElementById("sheet").scrollTop:0
+    });
+    updateReturnBtn();
+  }
+  closeSheet();
+  if(el.tagName==="DETAILS")el.open=true;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+  el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
+  setTimeout(function(){el.classList.remove("flash")},2600);
+  if(el.focus)el.focus({preventScroll:true});
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+}
+document.addEventListener("click",function(e){
+  var a=e.target.closest?e.target.closest("a.term-link"):null;
+  if(!a)return;
+  e.preventDefault();gotoTarget(a.getAttribute("data-target"),true);
+});
+document.getElementById("returnBtn").addEventListener("click",function(){
+  var pos=returnStack.pop();updateReturnBtn();
+  if(!pos)return;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(pos.sheetHtml){
+    var sheet=document.getElementById("sheet");
+    sheet.innerHTML=pos.sheetHtml;
+    document.getElementById("overlay").classList.add("show");
+    var cb=document.getElementById("closeBtn");
+    if(cb)cb.addEventListener("click",closeSheet);
+    sheet.scrollTop=pos.sheetTop;
+  }
+  window.scrollTo({top:pos.y,behavior:reduce?"auto":"smooth"});
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+});
+
+renderDict();
+render();
+// 静态正文、各省/志愿举例/新手路线等：逐块加链接（排除词典与途径区，它们已单独处理）
+Array.prototype.forEach.call(document.querySelectorAll("main section"),function(sec){
+  if(sec.id==="dict"||sec.id==="paths"||sec.id==="provinces")return;
+  linkifyBlocks(sec);
+});
+linkifyBlocks(document.querySelector("main > .alert"));
+// 每条途径内部的交叉名词也加链接（不链到自己）
+Array.prototype.forEach.call(document.querySelectorAll("#pathList details.path"),function(d){linkifyBlocks(d,d.id)});
+// 打开页面时若网址带 #path-N / #term-N，直接展开定位
+if(/^#(path|term)-\d+$/.test(location.hash))gotoTarget(location.hash.slice(1));
+
+</script>
+<script>
+(function(){
+  var toggle=document.getElementById("sbToggle"),backdrop=document.getElementById("sbBackdrop");
+  function setOpen(open){
+    document.body.classList.toggle("sb-open",open);
+    if(toggle)toggle.setAttribute("aria-expanded",open?"true":"false");
+  }
+  if(toggle)toggle.addEventListener("click",function(){setOpen(!document.body.classList.contains("sb-open"))});
+  if(backdrop)backdrop.addEventListener("click",function(){setOpen(false)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")setOpen(false)});
+  var links=Array.prototype.slice.call(document.querySelectorAll(".sidebar nav a"));
+  links.forEach(function(a){a.addEventListener("click",function(){setOpen(false)})});
+  // 当前板块高亮
+  var byId={};
+  links.forEach(function(a){byId[a.getAttribute("href").slice(1)]=a});
+  var sections=Object.keys(byId).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  function activate(id){
+    links.forEach(function(a){a.classList.toggle("on",a===byId[id])});
+  }
+  if("IntersectionObserver" in window&&sections.length){
+    var visible={};
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){visible[en.target.id]=en.isIntersecting});
+      // 取页面顺序中最靠上且正在显示的板块
+      var ordered=sections.slice().sort(function(a,b){return a.offsetTop-b.offsetTop});
+      for(var i=0;i<ordered.length;i++){if(visible[ordered[i].id]){activate(ordered[i].id);break}}
+    },{rootMargin:"-15% 0px -70% 0px"});
+    sections.forEach(function(sec){io.observe(sec)});
+  }
+  if(location.hash&&byId[location.hash.slice(1)])activate(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
